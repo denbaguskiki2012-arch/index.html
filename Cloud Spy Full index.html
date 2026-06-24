@@ -1,0 +1,2575 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spy Impostor Cloud Edition v13</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --sky-bg-start: #e0f2fe;
+            --sky-bg-end: #f8fafc;
+            --accent-blue: #0284c7;
+            --accent-rose: #ef4444;
+            --text-dark: #1e293b;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(180deg, var(--sky-bg-start) 0%, var(--sky-bg-end) 100%);
+            color: var(--text-dark);
+            margin: 0;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 1s ease;
+        }
+
+        .cloud-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            filter: blur(25px);
+            border-radius: 50%;
+            animation: floatCloud 30s infinite linear;
+        }
+
+        @keyframes floatCloud {
+            from { transform: translateX(-120%); }
+            to { transform: translateX(220%); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 40px;
+            box-shadow: 0 20px 40px -15px rgba(2, 132, 199, 0.12);
+        }
+
+        .step-container {
+            display: none;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .step-container.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .btn-config-minus {
+            background: #ffffff;
+            border: 2px solid #f1f5f9;
+            color: #94a3b8;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: all 0.2s;
+        }
+        .btn-config-minus:hover {
+            border-color: #cbd5e1;
+            color: #64748b;
+        }
+
+        .btn-config-plus-blue {
+            background: #0284c7;
+            color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px -4px rgba(2, 132, 199, 0.4);
+            transition: all 0.2s;
+        }
+        .btn-config-plus-blue:hover {
+            background: #0369a1;
+            transform: translateY(-1px);
+        }
+
+        .btn-config-plus-rose {
+            background: #ef4444;
+            color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px -4px rgba(239, 68, 68, 0.4);
+            transition: all 0.2s;
+        }
+        .btn-config-plus-rose:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        .theme-btn {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 24px;
+            transition: all 0.25s ease;
+        }
+        .theme-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px -10px rgba(2, 132, 199, 0.15);
+            border-color: #cbd5e1;
+        }
+
+        .card-perspective {
+            perspective: 1200px;
+            width: 290px;
+            height: 480px;
+            margin: 0 auto;
+        }
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 4px solid #ffffff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            padding: 24px 16px;
+            overflow-y: auto;
+        }
+        .card-front {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            justify-content: center;
+        }
+        .card-back {
+            transform: rotateY(180deg);
+            background: #ffffff;
+            justify-content: space-between;
+        }
+
+        .btn-primary {
+            background: #0284c7;
+            color: white;
+            font-weight: 700;
+            border-radius: 24px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px -4px rgba(2, 132, 199, 0.35);
+        }
+        .btn-primary:hover:not(:disabled) {
+            background: #0369a1;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px -4px rgba(2, 132, 199, 0.45);
+        }
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            color: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .role-badge {
+            transition: all 0.2s ease-in-out;
+        }
+        .role-badge.active {
+            border-color: #0284c7;
+            background-color: #f0f9ff;
+        }
+
+        .wheel-container-outer {
+            position: relative;
+            background: radial-gradient(circle, #1e1b4b 0%, #03001e 100%);
+            border: 8px solid #4338ca;
+            border-radius: 50%;
+            box-shadow: 0 0 25px rgba(99, 102, 241, 0.5), inset 0 0 15px rgba(0,0,0,0.6);
+        }
+
+        .wheel-pointer {
+            filter: drop-shadow(0 4px 6px rgba(0,0,0,0.3));
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cloud-container">
+        <div class="cloud" style="width: 320px; height: 160px; top: 12%; left: -10%; animation-duration: 28s;"></div>
+        <div class="cloud" style="width: 450px; height: 220px; top: 40%; left: 35%; animation-duration: 38s;"></div>
+        <div class="cloud" style="width: 280px; height: 140px; top: 70%; left: -5%; animation-duration: 22s;"></div>
+    </div>
+
+    <main class="w-full max-w-md px-4 py-6">
+
+        <!-- STEP 1: SETUP CONFIGURATION -->
+        <section id="step-1" class="step-container active">
+            <div class="text-center mb-6">
+                <div class="flex justify-center gap-1.5 mb-2 text-sky-400">
+                    <i class="fas fa-cloud text-xs"></i>
+                    <i class="fas fa-cloud text-lg"></i>
+                    <i class="fas fa-cloud text-xs"></i>
+                </div>
+                <h1 class="text-3xl font-extrabold tracking-tight text-slate-800">SPY IMPOSTOR</h1>
+                <p class="text-[10px] tracking-[0.3em] uppercase font-bold text-slate-400">Cloud Edition v13</p>
+            </div>
+
+            <!-- Panel Pengaturan Game -->
+            <div class="glass-panel p-5 mb-6 space-y-4">
+                <!-- Pemain Manusia -->
+                <div class="flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fas fa-user text-sky-500"></i> Pemain Asli
+                        </span>
+                        <span class="text-[9px] text-slate-400">Jumlah manusia bermain</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateCfg('humans', -1)" class="w-9 h-9 btn-config-minus text-xs"><i class="fas fa-minus"></i></button>
+                        <span id="ui-humans" class="text-xl font-black text-slate-700 w-5 text-center">4</span>
+                        <button onclick="updateCfg('humans', 1)" class="w-9 h-9 btn-config-plus-blue text-xs"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-100"></div>
+
+                <!-- Pemain AI -->
+                <div class="flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fas fa-robot text-rose-500"></i> Pemain AI (Bot)
+                        </span>
+                        <span class="text-[9px] text-slate-400">Bot mengisi slot kosong</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateCfg('ais', -1)" class="w-9 h-9 btn-config-minus text-xs"><i class="fas fa-minus"></i></button>
+                        <span id="ui-ais" class="text-xl font-black text-slate-700 w-5 text-center">1</span>
+                        <button onclick="updateCfg('ais', 1)" class="w-9 h-9 btn-config-plus-rose text-xs"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Kesulitan AI -->
+                <div id="ai-diff-row" class="space-y-1.5 pt-1">
+                    <span class="text-[9px] font-bold uppercase tracking-widest text-slate-400">Tingkat Kesulitan AI</span>
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="setDifficulty('Easy')" id="diff-Easy" class="py-1.5 text-[10px] font-bold rounded-xl border border-slate-200 bg-white text-slate-400">Easy</button>
+                        <button onclick="setDifficulty('Normal')" id="diff-Normal" class="py-1.5 text-[10px] font-bold rounded-xl border border-sky-400 bg-sky-50 text-sky-500">Normal</button>
+                        <button onclick="setDifficulty('Hard')" id="diff-Hard" class="py-1.5 text-[10px] font-bold rounded-xl border border-slate-200 bg-white text-slate-400">Hard</button>
+                        <button onclick="setDifficulty('Expert')" id="diff-Expert" class="py-1.5 text-[10px] font-bold rounded-xl border border-slate-200 bg-white text-slate-400">Expert</button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-100"></div>
+
+                <!-- Pengaturan Spy -->
+                <div class="flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fas fa-mask text-rose-500"></i> Penyusup (Spy)
+                        </span>
+                        <span class="text-[9px] text-slate-400">Batas: 1 hingga 3 spy</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateCfg('spies', -1)" class="w-9 h-9 btn-config-minus text-xs"><i class="fas fa-minus"></i></button>
+                        <span id="ui-spies" class="text-xl font-black text-slate-700 w-5 text-center">1</span>
+                        <button onclick="updateCfg('spies', 1)" class="w-9 h-9 btn-config-plus-rose text-xs"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-100"></div>
+
+                <!-- Ronde Maksimal -->
+                <div class="flex items-center justify-between">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fas fa-hourglass-half text-emerald-500"></i> Ronde Maksimal
+                        </span>
+                        <span class="text-[9px] text-slate-400">Ronde sebelum permainan usai</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="updateCfg('rounds', -1)" class="w-9 h-9 btn-config-minus text-xs"><i class="fas fa-minus"></i></button>
+                        <span id="ui-rounds" class="text-xl font-black text-slate-700 w-5 text-center">3</span>
+                        <button onclick="updateCfg('rounds', 1)" class="w-9 h-9 btn-config-plus-blue text-xs"><i class="fas fa-plus"></i></button>
+                    </div>
+                </div>
+
+                <div class="h-px bg-slate-100"></div>
+
+                <!-- PANEL PERAN SPESIAL -->
+                <div class="space-y-2">
+                    <div class="flex justify-between items-center">
+                        <span class="text-[11px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                            <i class="fas fa-users-cog text-indigo-500"></i> Peran Spesial Tambahan
+                        </span>
+                        <span id="active-roles-count" class="text-[9px] font-bold bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full">0 Aktif</span>
+                    </div>
+                    <p class="text-[9px] text-indigo-500 font-semibold" id="ui-roles-limit-info">Batas Peran Spesial: Maksimal 1 Peran (5 Pemain)</p>
+                    
+                    <div class="grid grid-cols-2 gap-2 max-h-[220px] overflow-y-auto pr-1 no-scrollbar pt-1">
+                        <div onclick="toggleSpecialRole('Detective')" id="role-Detective" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-search text-sky-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Detektif</p><p class="text-[8px] text-slate-400">Tahu Peran Anggota</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Pemburu')" id="role-Pemburu" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-crosshairs text-red-600 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Pemburu</p><p class="text-[8px] text-slate-400">Mendapat Radar Spy</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Doppelganger')" id="role-Doppelganger" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-clone text-violet-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Doppelganger</p><p class="text-[8px] text-slate-400">Peran Spesial Acak</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Pengintai')" id="role-Pengintai" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-eye text-emerald-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Pengintai</p><p class="text-[8px] text-slate-400">Cek % Sisi Jahat</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Gambler')" id="role-Gambler" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-dice text-amber-600 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Gambler</p><p class="text-[8px] text-slate-400">Taruhan Pemenang</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Komandan')" id="role-Komandan" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-bullhorn text-sky-600 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Komandan</p><p class="text-[8px] text-slate-400">Atur Alur Diskusi</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Joker')" id="role-Joker" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-theater-masks text-amber-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Joker</p><p class="text-[8px] text-slate-400">Sengaja Di-Vote</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Shooter')" id="role-Shooter" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-gun text-rose-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Shooter</p><p class="text-[8px] text-slate-400">Tembak Saat Kalah</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Mimic')" id="role-Mimic" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-user-ninja text-slate-600 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Mimic (Spy)</p><p class="text-[8px] text-slate-400">Kebal Detektif</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Guardian')" id="role-Guardian" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-shield-halved text-blue-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Guardian</p><p class="text-[8px] text-slate-400">Lindungi Pemain</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Mutant')" id="role-Mutant" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-dna text-teal-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Mutant (Spy)</p><p class="text-[8px] text-slate-400">Suksesor Spy (&gt;8 Player)</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Parasit')" id="role-Parasit" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-bug text-emerald-600 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Parasit (Spy)</p><p class="text-[8px] text-slate-400">Ikat Inang Warga</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('Oracle')" id="role-Oracle" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-eye-low-vision text-fuchsia-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Oracle</p><p class="text-[8px] text-slate-400">Tahu Warga Bersih</p></div>
+                        </div>
+                        <div onclick="toggleSpecialRole('TimeKeeper')" id="role-TimeKeeper" class="role-badge border border-slate-200 rounded-xl p-2 flex items-center gap-2 cursor-pointer bg-white">
+                            <i class="fas fa-clock text-orange-500 text-xs"></i>
+                            <div class="text-left"><p class="text-[10px] font-bold text-slate-700 leading-tight">Time Keeper</p><p class="text-[8px] text-slate-400">Manipulasi Waktu</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goToNamesStep()" class="btn-primary w-full py-5 text-sm flex items-center justify-center gap-3">
+                MULAI PERJALANAN <i class="fas fa-paper-plane text-xs"></i>
+            </button>
+        </section>
+
+        <!-- STEP 2: NAMA PEMAIN -->
+        <section id="step-2" class="step-container">
+            <div class="flex justify-between items-end mb-6 px-1">
+                <div>
+                    <h2 class="text-2xl font-extrabold text-slate-800">Daftar Agen</h2>
+                    <p class="text-slate-400 text-[10px] font-bold uppercase tracking-wider">Siapa saja yang akan terbang?</p>
+                </div>
+                <div class="flex flex-col items-end gap-1.5">
+                    <button onclick="toggleAutoSave()" id="btn-autosave" class="text-[9px] font-black uppercase px-2.5 py-1 bg-slate-200 text-slate-500 rounded-full flex items-center gap-1">
+                        <i class="fas fa-save"></i> Auto Save Off
+                    </button>
+                    <button onclick="shuffleNames()" class="text-sky-600 text-[10px] font-black uppercase flex items-center gap-1.5">
+                        <i class="fas fa-random"></i> Acak Nama
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel p-5 mb-6">
+                <div id="names-inputs" class="space-y-3 max-h-[280px] overflow-y-auto pr-1 no-scrollbar"></div>
+            </div>
+
+            <div class="flex gap-3">
+                <button onclick="navStep(1)" class="flex-1 py-4 bg-white border border-slate-200 rounded-2xl font-bold text-slate-400 text-xs uppercase tracking-widest hover:bg-slate-50">Kembali</button>
+                <button onclick="goToThemesStep()" class="flex-[2] py-4 btn-primary text-xs uppercase tracking-widest">Pilih Misi</button>
+            </div>
+        </section>
+
+        <!-- STEP 3: AREA OPERASI & EDIT TEMA KUSTOM -->
+        <section id="step-3" class="step-container">
+            <div class="text-center mb-5">
+                <i class="fas fa-map-marked-alt text-2xl text-sky-400 mb-2"></i>
+                <h2 class="text-2xl font-extrabold text-slate-800">Area Operasi</h2>
+                <p class="text-slate-400 text-[10px] font-bold uppercase tracking-widest">Pilih Tema Investigasi</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 mb-4">
+                <button onclick="openSpinModal()" class="p-2.5 bg-indigo-50 border border-indigo-100 rounded-2xl flex items-center justify-center gap-2 text-[9px] font-bold text-indigo-500 hover:bg-indigo-100 transition shadow-sm">
+                    <i class="fas fa-dharmachakra animate-pulse"></i> SPIN THE WHEEL
+                </button>
+                <button onclick="openHowToPlayModal()" class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center gap-2 text-[9px] font-bold text-emerald-500 hover:bg-emerald-100 transition shadow-sm">
+                    <i class="fas fa-book-open"></i> TATA CARA MAIN
+                </button>
+            </div>
+
+            <!-- Panel Khusus Pembuatan Tema Kustom Sendiri -->
+            <div class="glass-panel p-4 mb-4 space-y-3">
+                <div class="flex justify-between items-center">
+                    <span class="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-1.5">
+                        <i class="fas fa-pencil-alt text-amber-500"></i> Buat Tema Kustom
+                    </span>
+                    <button onclick="saveCustomTheme()" class="text-[9px] font-black uppercase px-2.5 py-0.5 bg-emerald-500 text-white rounded-full flex items-center gap-1">
+                        <i class="fas fa-save"></i> Simpan Tema
+                    </button>
+                </div>
+                <div class="space-y-1.5">
+                    <input type="text" id="custom-theme-title" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-amber-400" placeholder="Nama Tema (Contoh: Anime Terpopuler)">
+                    <textarea id="custom-theme-words" rows="2" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:border-amber-400 resize-none no-scrollbar" placeholder="Ketik kata kunci dipisahkan koma (minimal 5 kata)"></textarea>
+                </div>
+            </div>
+
+            <div id="themes-grid" class="grid grid-cols-2 gap-3 mb-6 max-h-[220px] overflow-y-auto pr-1 no-scrollbar"></div>
+
+            <button onclick="navStep(2)" class="w-full py-3 text-slate-400 text-[9px] font-black uppercase tracking-[0.2em] hover:text-sky-600 transition">
+                <i class="fas fa-chevron-left mr-1"></i> Edit Nama Pemain
+            </button>
+        </section>
+
+        <!-- STEP 4: VERIFIKASI KARTU IDENTITAS -->
+        <section id="step-4" class="step-container text-center">
+            <div class="mb-5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 bg-white rounded-full border border-slate-100 mb-2 shadow-sm">
+                    <i class="fas fa-user-check text-sky-400 text-[10px]"></i>
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Verifikasi Identitas</span>
+                </div>
+                <h2 id="rev-player-name" class="text-3xl font-extrabold text-slate-800">---</h2>
+            </div>
+
+            <!-- Kartu Interaktif Dua Sisi -->
+            <div class="card-perspective">
+                <div id="identity-card" class="card-inner" onclick="toggleCardFlip()">
+                    <!-- Sisi Depan -->
+                    <div class="card-face card-front">
+                        <div class="w-16 h-16 rounded-full bg-sky-100 flex items-center justify-center mb-4">
+                            <i class="fas fa-cloud-moon text-3xl text-sky-500"></i>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-400 tracking-[0.3em] uppercase">Sentuh Kartu</span>
+                    </div>
+                    <!-- Sisi Belakang -->
+                    <div class="card-face card-back text-center justify-between">
+                        <div class="flex flex-col items-center w-full bg-white">
+                            <div id="rev-role-badge" class="px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider">---</div>
+                            
+                            <div id="rev-role-icon-box" class="w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-2xl mt-4 mb-2">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+
+                            <span id="rev-secret-title" class="text-[9px] font-bold uppercase text-slate-300 tracking-[0.2em] mb-1">Kata/Tugas Rahasia</span>
+                            
+                            <!-- Area Kata/Tugas -->
+                            <div id="custom-word-panel" class="w-full flex flex-col items-center bg-white">
+                                <h3 id="rev-secret-word" class="text-xl font-extrabold text-slate-700 leading-tight px-1 text-center truncate w-full font-serif">---</h3>
+                            </div>
+                        </div>
+
+                        <!-- PANEL-PANEL PERAN SPESIAL (DINAMIS) -->
+                        <div id="role-action-panel" class="w-full bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2 text-left max-h-[160px] overflow-y-auto no-scrollbar hidden" onclick="event.stopPropagation();">
+                        </div>
+
+                        <!-- Kotak Petunjuk Khusus -->
+                        <div id="hint-box-container" class="w-full bg-slate-50 p-3 rounded-xl border border-slate-100 mt-2">
+                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Keterangan Peran</span>
+                            <p id="rev-secret-hint" class="text-[11px] text-slate-500 font-medium italic mt-0.5">---</p>
+                        </div>
+
+                        <p class="text-[9px] font-bold text-slate-300 uppercase tracking-widest flex items-center gap-1.5 mt-2">
+                            <i class="fas fa-undo"></i> Tutup Kembali
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 min-h-[120px] flex flex-col gap-3">
+                <button id="btn-next-player" onclick="goToNextPlayerReveal()" class="hidden w-full py-4 bg-white border border-slate-200 rounded-2xl text-xs font-bold text-slate-500 hover:bg-slate-50 transition">Pemain Berikutnya <i class="fas fa-chevron-right ml-2"></i></button>
+                <button id="btn-start-game" onclick="startGameplay()" class="hidden btn-primary w-full py-5 text-sm uppercase tracking-widest">Terbangkan Pesawat <i class="fas fa-plane-departure ml-2"></i></button>
+                <button onclick="navStep(3)" class="w-full py-4 bg-white border border-slate-200 text-slate-400 text-xs font-bold uppercase tracking-widest hover:text-sky-600 transition rounded-2xl">
+                    <i class="fas fa-chevron-left mr-1"></i> Kembali ke Pemilihan Tema
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 5: SESI PERMAINAN & OTOMATISASI CLUE AI -->
+        <section id="step-5" class="step-container">
+            <div class="flex items-center justify-between mb-4">
+                <div class="glass-panel px-4 py-2 border-l-4 border-sky-400 flex flex-col">
+                    <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest">Area Misi & Ronde</span>
+                    <span id="gp-theme" class="text-xs font-black text-slate-700 uppercase">---</span>
+                </div>
+                <div id="gp-timer" class="w-14 h-14 rounded-2xl bg-white shadow-inner flex flex-col items-center justify-center border border-slate-100">
+                    <span id="gp-timer-val" class="text-sm font-black text-slate-700">01:30</span>
+                    <button onclick="toggleTimerState()" id="gp-timer-toggle" class="text-[7px] font-bold text-slate-400 tracking-wider">PAUSE</button>
+                </div>
+                <div class="text-right">
+                    <span class="text-[9px] text-slate-400 font-bold uppercase block mb-0.5">Status Spy</span>
+                    <span class="px-2.5 py-0.5 bg-rose-50 text-rose-500 rounded-full text-[9px] font-black border border-rose-100">SISA: <span id="gp-spy-count">1</span></span>
+                </div>
+            </div>
+
+            <!-- Panel Khusus Komandan (Pengaturan Urutan Bicara) -->
+            <div id="gp-komandan-panel" class="glass-panel p-3 bg-sky-50 border border-sky-100 text-center mb-4 hidden">
+                <p class="text-[9px] font-bold text-sky-600 uppercase tracking-[0.1em]"><i class="fas fa-bullhorn"></i> Alur Diskusi Komandan</p>
+                <p id="gp-komandan-flow" class="text-xs font-black text-slate-700 mt-1">Arah Bicara: ---</p>
+            </div>
+
+            <!-- Pembicara Pertama Terpilih -->
+            <div class="glass-panel p-6 text-center mb-5 relative overflow-hidden">
+                <p class="text-[10px] font-bold text-sky-500 uppercase tracking-[0.2em] mb-2 flex items-center justify-center gap-1.5">
+                    <i class="fas fa-microphone-alt"></i> Pembicara Pertama
+                </p>
+                <h3 id="gp-speaker" class="text-3xl font-extrabold text-slate-800 tracking-tight">---</h3>
+                <p id="gp-speaker-method" class="text-[8px] text-slate-400 font-bold uppercase tracking-wider mt-1.5"></p>
+            </div>
+
+            <!-- Panel Interaksi AI -->
+            <div id="ai-talking-panel" class="mb-6 space-y-3">
+                <div class="flex justify-between items-center px-1">
+                    <span class="text-[9px] font-black text-slate-400 uppercase tracking-widest flex items-center gap-1.5">
+                        <i class="fas fa-robot text-rose-400"></i> AI Clues & Response
+                    </span>
+                    <span class="text-[8px] text-slate-400 font-medium">Maksimal 2 Petunjuk</span>
+                </div>
+                <div id="ai-cards-container" class="space-y-3"></div>
+            </div>
+
+            <button onclick="navStep(6)" class="w-full py-5 bg-white border-2 border-slate-100 text-slate-400 rounded-3xl font-black text-xs hover:border-rose-400 hover:text-rose-500 transition-all uppercase tracking-widest">
+                <i class="fas fa-gavel mr-2"></i> Mendarat / Vote
+            </button>
+        </section>
+
+        <!-- STEP 6: SIDANG ELIMINASI & VOTE -->
+        <section id="step-6" class="step-container text-center">
+            <div class="mb-4">
+                <i class="fas fa-search text-2xl text-rose-400 mb-2"></i>
+                <h2 class="text-2xl font-extrabold text-slate-800">Identifikasi Spy</h2>
+                <p id="vote-instruction-txt" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Pilih siapa yang harus turun</p>
+                <p class="text-[9px] font-black text-slate-400 uppercase mt-1">Ronde Eliminasi: <span id="vote-round" class="text-rose-500">Ronde 1</span></p>
+                
+                <!-- Info Peringatan Mutant untuk Game Besar -->
+                <p id="mutant-warning-alert" class="text-[9px] font-bold text-teal-600 bg-teal-50 px-3 py-1 rounded-full inline-block mt-2 hidden">
+                    <i class="fas fa-dna"></i> PERINGATAN: Masih ada kekuatan Mutant/Spy misterius yang mengintai!
+                </p>
+            </div>
+
+            <!-- Grid Pilihan Voting -->
+            <div id="vote-grid" class="grid grid-cols-2 gap-3 mb-6"></div>
+
+            <button id="btn-confirm-votes" onclick="calculateRoundVote()" disabled class="w-full py-5 rounded-3xl font-black text-xs uppercase tracking-widest transition-all bg-slate-200 text-slate-400">
+                KONFIRMASI ELIMINASI (<span id="vote-current-count">0</span> / <span id="vote-required-count">1</span>)
+            </button>
+        </section>
+
+        <!-- STEP 7: EVALUASI RONDE -->
+        <section id="step-7" class="step-container text-center">
+            <div class="w-16 h-16 bg-slate-100 border border-slate-200 text-slate-500 text-2xl rounded-full flex items-center justify-center mx-auto mb-5 animate-pulse">
+                <i class="fas fa-mask"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-800">Evaluasi Penerbangan</h2>
+            <p id="eval-details-txt" class="text-xs text-slate-500 mt-3 max-w-xs mx-auto leading-relaxed">---</p>
+
+            <div class="glass-panel p-5 mt-6 space-y-3">
+                <button onclick="proceedToNextGameplayRound()" class="w-full py-4 bg-sky-500 text-white font-bold rounded-2xl text-xs hover:bg-sky-600 transition">
+                    LANJUTKAN RONDE BERIKUTNYA <i class="fas fa-arrow-right ml-1"></i>
+                </button>
+                <button onclick="forceSurrender()" class="w-full py-4 bg-white border border-rose-200 text-rose-500 font-bold rounded-2xl text-xs hover:bg-rose-50 transition">
+                    MENYERAH / LIHAT HASIL SEKARANG <i class="fas fa-flag ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- STEP 8: LAPORAN HASIL AKHIR -->
+        <section id="step-8" class="step-container text-center">
+            <div id="res-badge-icon" class="w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-3xl mb-6 shadow-xl text-white">
+                <i class="fas fa-flag-checkered"></i>
+            </div>
+            <h1 id="res-victory-title" class="text-3xl font-black mb-2 tracking-tight">HASIL MISI</h1>
+            <p id="res-victory-sub" class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-8">Laporan Akhir Investigasi</p>
+
+            <div class="grid grid-cols-2 gap-3 mb-6 text-left">
+                <div class="glass-panel p-4 bg-sky-50/50 border-sky-100">
+                    <span class="text-[8px] font-black text-sky-500 uppercase tracking-widest">Keyword Warga</span>
+                    <p id="res-citizen-word" class="text-base font-extrabold text-slate-700 truncate">---</p>
+                </div>
+                <div class="glass-panel p-4 bg-rose-50/50 border-rose-100">
+                    <span class="text-[8px] font-black text-rose-500 uppercase tracking-widest">Keyword Spy</span>
+                    <p id="res-spy-word" class="text-base font-extrabold text-slate-700 truncate">---</p>
+                </div>
+            </div>
+
+            <!-- Kotak Kemenangan Taruhan Gambler -->
+            <div id="res-gambler-box" class="glass-panel p-4 bg-amber-50 border-amber-100 text-left mb-6 hidden">
+                <span class="text-[8px] font-black text-amber-600 uppercase tracking-widest block mb-1">Hasil Taruhan Gambler</span>
+                <p id="res-gambler-txt" class="text-xs font-bold text-slate-700"></p>
+            </div>
+
+            <div id="res-players-summary" class="space-y-2 mb-8 text-left max-h-[220px] overflow-y-auto pr-1 no-scrollbar"></div>
+
+            <button onclick="restartFullGame()" class="btn-primary w-full py-5 text-xs uppercase tracking-widest flex items-center justify-center gap-2">
+                <i class="fas fa-redo text-xs"></i> Main Lagi
+            </button>
+        </section>
+
+    </main>
+
+    <!-- MODAL: ACTION SHOOTER -->
+    <div id="modal-shooter" class="fixed inset-0 bg-slate-900/80 z-[110] backdrop-filter backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-w-xs w-full p-6 text-center">
+            <h3 class="text-lg font-bold text-red-500 mb-2 flex items-center justify-center gap-2">
+                <i class="fas fa-gun"></i> KEMAMPUAN SHOOTER AKTIF!
+            </h3>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+                Kamu tereliminasi! Tembak 1 pemain sekarang. Jika targetmu adalah <strong class="text-slate-800">Warga Biasa / Spesial Warga</strong>, kalian berdua langsung gugur. Jika targetmu adalah <strong class="text-rose-500">Spy / Joker</strong>, kamu tetap hidup!
+            </p>
+            <div id="shooter-target-list" class="space-y-2 mb-4 max-h-[180px] overflow-y-auto no-scrollbar"></div>
+        </div>
+    </div>
+
+    <!-- MODAL: SPIN THE WHEEL -->
+    <div id="modal-spin" class="fixed inset-0 bg-slate-900/80 z-[100] backdrop-filter backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-w-sm w-full p-6 text-center">
+            <h3 class="text-lg font-bold text-indigo-400 mb-2 flex items-center justify-center gap-2">
+                <i class="fas fa-dharmachakra"></i> SPIN THE WHEEL
+            </h3>
+            <p class="text-[10px] text-slate-400 mb-4 uppercase tracking-widest">Temukan Misi Terbang Acak</p>
+            
+            <div class="relative w-48 h-48 mx-auto mb-6 flex items-center justify-center wheel-container-outer">
+                <canvas id="wheel-canvas" width="180" height="180" class="rounded-full transition-transform duration-[5s] ease-out"></canvas>
+                <div class="absolute -top-1 w-6 h-8 flex justify-center items-center wheel-pointer">
+                    <i class="fas fa-caret-down text-3xl text-rose-500 animate-bounce" style="animation-duration: 0.8s;"></i>
+                </div>
+                <div class="absolute w-10 h-10 bg-white rounded-full border-4 border-indigo-500 shadow-md flex items-center justify-center z-20">
+                    <i class="fas fa-cloud text-indigo-500 text-xs"></i>
+                </div>
+            </div>
+
+            <p id="spin-output-label" class="text-xs font-black text-slate-600 mb-6 uppercase tracking-wider">PUTAR SEKARANG UNTUK TEMA ACAK</p>
+            
+            <div class="flex gap-2">
+                <button onclick="executeThemeSpin()" id="btn-trigger-spin" class="flex-1 py-3 bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl text-[10px] uppercase tracking-wider shadow-lg">SPIN</button>
+                <button onclick="applySpunTheme()" id="btn-choose-spin" class="flex-1 py-3 bg-sky-600 hover:bg-sky-500 text-white font-bold rounded-xl text-[10px] uppercase tracking-wider hidden shadow-lg">PILIH</button>
+                <button onclick="closeSpinModal()" class="flex-1 py-3 bg-slate-200 text-slate-500 font-bold rounded-xl text-[10px] uppercase tracking-wider">BATAL</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: TATA CARA BERMAIN -->
+    <div id="modal-howto" class="fixed inset-0 bg-slate-900/80 z-[100] backdrop-filter backdrop-blur-md hidden flex items-center justify-center p-4">
+        <div class="glass-panel max-sm:max-w-xs max-w-sm w-full p-6">
+            <h3 class="text-lg font-black text-emerald-600 mb-4 flex items-center justify-center gap-2">
+                <i class="fas fa-book-open"></i> Tata Cara Bermain
+            </h3>
+            
+            <div class="text-[11px] text-slate-600 space-y-2.5 leading-relaxed max-h-[300px] overflow-y-auto pr-1 no-scrollbar text-justify">
+                <p><strong>1. Identitas Rahasia:</strong> Setiap pemain mendapatkan peran. Warga biasa mendapatkan kata kunci yang benar, sedangkan Spy mendapatkan kata kunci yang mirip namun berbeda.</p>
+                <p><strong>2. 14 Peran Spesial Unik:</strong>
+                    <br>• <strong class="text-sky-500">Detective:</strong> Berada di pihak warga. Ia mendapat info peran 1-2 anggota acak (tergantung jumlah pemain).
+                    <br>• <strong class="text-red-500">Pemburu:</strong> Mendapatkan 2-3 nama di mana salah satunya dipastikan adalah Spy.
+                    <br>• <strong class="text-violet-500">Doppelganger:</strong> Memiliki kemampuan peran spesial lain yang dipilih secara acak.
+                    <br>• <strong class="text-emerald-500">Pengintai:</strong> Bisa memilih satu anggota untuk mendeteksi persentase kemungkinan ia adalah Spy/Joker.
+                    <br>• <strong class="text-amber-600">Gambler:</strong> Harus bertaruh tim mana yang akan memenangkan permainan.
+                    <br>• <strong class="text-sky-600">Komandan:</strong> Menentukan pembicara pertama & arah alur diskusi (searah/berlawanan jarum jam).
+                    <br>• <strong class="text-amber-500">Joker:</strong> Menang mutlak sendirian jika berhasil di-vote gugur oleh para pemain.
+                    <br>• <strong class="text-rose-500">Shooter:</strong> Jika dieliminasi, ia menembak 1 pemain. Salah sasaran membunuh warga biasa dan membuat keduanya gugur.
+                    <br>• <strong class="text-slate-600">Mimic:</strong> Tim Spy. Ia tidak dapat dideteksi oleh radar Detective.
+                    <br>• <strong class="text-blue-500">Guardian:</strong> Memilih 1 pemain untuk dilindungi sepenuhnya dari voting (sekali pakai).
+                    <br>• <strong class="text-teal-500">Mutant:</strong> Tim Spy (hanya aktif jika pemain &gt;8). Jika Spy utama habis, Mutant bertransformasi menjadi Spy baru.
+                    <br>• <strong class="text-emerald-600">Parasit:</strong> Tim Spy. Mengikat satu target warga. Jika Parasit gugur, inang juga ikut tereliminasi.
+                    <br>• <strong class="text-fuchsia-500">Oracle:</strong> Mendapat info 1 pemain yang dipastikan bersih (bukan Spy/Joker).
+                    <br>• <strong class="text-orange-500">Time Keeper:</strong> Dapat menambah/mengurangi durasi diskusi sebanyak 15 detik.
+                </p>
+                <p><strong>3. Berikan Clue:</strong> Bergiliran berikan satu kata/kalimat petunjuk tersirat yang mewakili kata kunci kalian tanpa menyebutkannya langsung.</p>
+                <p><strong>4. Interaksi AI:</strong> Pemain AI akan langsung memberikan klu secara otomatis. Kalian bisa meminta petunjuk kedua jika butuh bantuan lebih.</p>
+            </div>
+
+            <button onclick="closeHowToPlayModal()" class="w-full mt-5 py-3 bg-emerald-500 text-white font-bold rounded-xl text-xs">SAYA MENGERTI</button>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION POPUP PANEL -->
+    <div id="custom-alert" class="fixed inset-0 bg-slate-900/40 z-[200] hidden flex items-center justify-center p-4">
+        <div class="glass-panel p-6 max-w-xs w-full text-center space-y-4">
+            <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-xl mx-auto" id="alert-icon">
+                <i class="fas fa-info-circle"></i>
+            </div>
+            <p id="alert-message" class="text-xs font-bold text-slate-700 leading-relaxed">---</p>
+            <button onclick="closeCustomAlert()" class="w-full py-2 bg-sky-500 hover:bg-sky-600 text-white font-bold text-xs rounded-xl transition">Mengerti</button>
+        </div>
+    </div>
+
+    <script>
+        // DATABASE KATA LENGKAP - TOTAL 40 TEMA INTEGRAL (36 TEMA SEBELUMNYA + 4 TEMA BARU REVISI)
+        const database = {
+            "Rasa": [
+                "Manis", "Asin", "Asam", "Pedas", "Pahit", "Gurih", "Segar", "Tawar", "Lembut", "Renyah", 
+                "Lumer", "Kenyal", "Garing", "Lembek", "Kecut", "Kelat", "Getir", "Sedap", "Nikmat", "Lezat"
+            ],
+            "Objek Luar Angkasa": [
+                "Bintang", "Planet", "Bulan", "Matahari", "Komet", "Asteroid", "Meteor", "Meteorit", 
+                "Galaksi", "Nebula", "Lubang Hitam", "Supernova", "Rasi Bintang", "Satelit", "Stasiun Luar Angkasa"
+            ],
+            "Bangun Ruang/Datar": [
+                "Persegi", "Persegi Panjang", "Segitiga", "Lingkaran", "Trapesium", "Belah Ketupat", 
+                "Layang-Layang", "Jajar Genjang", "Kubus", "Balok", "Prisma", "Limas", "Kerucut", "Tabung", "Bola"
+            ],
+            "Cuaca": [
+                "Cerah", "Berawan", "Mendung", "Hujan Ringan", "Hujan Lebat", "Badai", "Kabut", "Gerimis", 
+                "Angin Kencang", "Petir", "Salju", "Hujan Es", "Angin Topan", "Siklon", "Tornado"
+            ],
+            "Makanan": [
+                "Nasi Goreng", "Bakso", "Mie Ayam", "Soto", "Rendang", "Sate", "Gado-Gado", "Gudeg", "Rawon", 
+                "Pempek", "Ketoprak", "Pecel", "Ayam Geprek", "Bubur Ayam", "Martabak", "Pizza", "Hamburger", 
+                "Spaghetti", "Lasagna", "Sushi", "Ramen", "Takoyaki", "Tempura", "Kimchi", "Bibimbap", "Hot Dog", 
+                "Kebab", "Steak", "Nasi Kuning", "Nasi Uduk", "Mie Goreng", "Capcay", "Siomay", "Batagor", 
+                "Lontong Sayur", "Ketupat", "Opor Ayam", "Nasi Padang", "Ayam Betutu", "Bebek Goreng", "Ikan Bakar", 
+                "Cakalang", "Sup Iga", "Tahu Isi", "Combro", "Misro", "Klepon", "Onde-Onde", "Kue Cubit", "Pukis"
+            ],
+            "Minuman": [
+                "Air Putih", "Teh Manis", "Kopi", "Susu", "Jus Jeruk", "Jus Mangga", "Jus Alpukat", "Es Teh", 
+                "Es Jeruk", "Cappuccino", "Latte", "Mochaccino", "Americano", "Matcha", "Boba", "Milkshake", 
+                "Soda", "Lemon Tea", "Thai Tea", "Green Tea", "Cokelat Panas", "Wedang Jahe", "Bandrek", 
+                "Bir Pletok", "Lassi", "Smoothie", "Yakult", "Kefir", "Air Kelapa", "Es Campur", "Es Buah", 
+                "Es Doger", "Es Teler", "Jus Tomat", "Jus Nanas", "Jus Belimbing", "Sirup", "Teh Tarik", 
+                "White Coffee", "Espresso", "Macchiato", "Flat White", "Frappuccino", "Mojito", "Mimosa", 
+                "Wine", "Sake", "Tuak", "Brem", "Cendol"
+            ],
+            "Artis Populer": [
+                "Taylor Swift", "Ariana Grande", "Billie Eilish", "Bruno Mars", "Ed Sheeran", "Justin Bieber", 
+                "Olivia Rodrigo", "Selena Gomez", "Jungkook", "V BTS", "Jimin", "Lisa", "Jennie", "Rose", "Jisoo", 
+                "Agnez Mo", "Raisa", "Isyana Sarasvati", "Lyodra", "Tiara Andini", "Mahalini", "Tulus", "Judika", 
+                "Ariel Noah", "Fiersa Besari", "NIKI", "Rich Brian", "Afgan", "Rossa", "Yura Yunita", "Adele", 
+                "Shawn Mendes", "Camila Cabello", "Dua Lipa", "Doja Cat", "SZA", "Beyonce", "Rihanna", "Lady Gaga", 
+                "Katy Perry", "Eminem", "Drake", "Travis Scott", "Post Malone", "Harry Styles", "Niall Horan", 
+                "Zayn Malik", "Louis Tomlinson", "Liam Payne", "Boney M"
+            ],
+            "Nama Barang": [
+                "Pensil", "Pulpen", "Penghapus", "Buku", "Penggaris", "Tas", "Meja", "Kursi", "Lampu", "Kipas", 
+                "Lemari", "Laptop", "Keyboard", "Mouse", "Monitor", "Charger", "Kabel", "TV", "Remote", "Speaker", 
+                "Jam", "Cermin", "Payung", "Botol", "Gelas", "Piring", "Sendok", "Garpu", "Sepatu", "Topi", 
+                "Jaket", "Dompet", "Kunci", "Pintu", "Jendela", "Tirai", "Karpet", "Bantal", "Kasur", "Selimut", 
+                "Handuk", "Sabun", "Sampo", "Sisir", "Gunting", "Lem", "Kertas", "Amplop", "Stoples"
+            ],
+            "Pekerjaan": [
+                "Dokter", "Guru", "Polisi", "Tentara", "Pilot", "Pramugari", "Programmer", "Arsitek", "Hakim", 
+                "Jaksa", "Pengacara", "Perawat", "Apoteker", "Petani", "Nelayan", "Koki", "Barista", "Kasir", 
+                "Youtuber", "Atlet", "Aktor", "Penyanyi", "Wartawan", "Fotografer", "Desainer", "Mekanik", 
+                "Sopir", "Satpam", "Peneliti", "Dosen", "Insinyur", "Akuntan", "Bankir", "Konsultan", "Manajer", 
+                "Sekretaris", "Resepsionis", "Pelayan", "Pramuka", "Pelukis", "Pemahat", "Tukang Kayu", 
+                "Tukang Ledeng", "Listrik", "Montir", "Penjual", "Pedagang", "Peternak", "Penambang", "Pemandu Wisata"
+            ],
+            "Warna": [
+                "Merah", "Biru", "Hijau", "Kuning", "Ungu", "Hitam", "Putih", "Abu-Abu", "Coklat", "Pink", 
+                "Oranye", "Navy", "Toska", "Magenta", "Maroon", "Silver", "Gold", "Peach", "Lavender", "Mint", 
+                "Beige", "Olive", "Cyan", "Indigo", "Coral", "Khaki", "Burgundy", "Emerald", "Amber", "Teal", 
+                "Salmon", "Cerulean", "Periwinkle", "Mauve", "Tan", "Rust", "Crimson", "Vermilion", "Saffron", 
+                "Turquoise", "Celeste", "Azure", "Violet", "Plum", "Amethyst", "Sand", "Coffee", "Bronze", 
+                "Copper", "Platinum"
+            ],
+            "Lagu": [
+                "Perfect", "Shape of You", "Someone Like You", "Hello", "Bad Guy", "Birds of a Feather", 
+                "Counting Stars", "Believer", "Demons", "Yellow", "Fix You", "Hati-Hati di Jalan", "Monokrom", 
+                "Komang", "Interaksi", "Tak Segampang Itu", "Sang Dewi", "Sial", "Aku Bukan Jodohnya", "Bertaut", 
+                "Laskar Pelangi", "Separuh Aku", "Top Topan", "Pesan Terakhir", "Melukis Senja", "Rumah ke Rumah", 
+                "To The Bone", "Wonderland Indonesia", "Runtuh", "Gala Bunga Matahari", "Hymne Lagu Cinta", 
+                "Pamer Bojo", "Cidro", "Kelingan Mantan", "Sewu Kuto", "Tak Ikhlasno", "Ditinggal Rabi", "Nemen", 
+                "Ojo Dibandingke", "Angel", "Memories", "Photograph", "Thinking Out Loud", "Happier", 
+                "Castle on the Hill", "Galway Girl", "Dive", "Shivers", "Bad Habits", "Save Your Tears"
+            ],
+            "Simbol": [
+                "★", "☆", "♥️", "♠️", "♣️", "♦️", "✓", "✗", "☀", "☁", "☂", "☕", "☎", "✈️", "⚽", "🎵", "🎮", 
+                "🔥", "💧", "🌙", "⚡", "⌛", "🔑", "🔒", "💡", "📚", "🎲", "🏆", "❤️", "💎", "🎀", "🧸", "🎈", 
+                "🎉", "🎊", "🎁", "🎄", "🎃", "🕯️", "🏠", "🌸", "🌺", "🌻", "🌹", "🌷", "🌲", "🌳", "🍂", "🍁", "🎋"
+            ],
+            "Sayur/Buah": [
+                "Apel", "Jeruk", "Pisang", "Anggur", "Mangga", "Nanas", "Semangka", "Melon", "Pepaya", "Alpukat", 
+                "Stroberi", "Kiwi", "Sawi", "Bayam", "Kangkung", "Brokoli", "Wortel", "Kubis", "Terong", "Timun", 
+                "Tomat", "Selada", "Labu", "Buncis", "Jagung", "Kelengkeng", "Rambutan", "Durian", "Jambu", 
+                "Buah Naga", "Manggis", "Sawo", "Sirsak", "Belimbing", "Kedondong", "Duku", "Langsat", "Nangka", 
+                "Cempedak", "Sukun", "Petai", "Jengkol", "Bawang Merah", "Bawang Putih", "Cabai", "Kentang", 
+                "Singkong", "Ubi Jalar", "Talas", "Ganep"
+            ],
+            "Tanaman": [
+                "Mawar", "Melati", "Anggrek", "Kaktus", "Bonsai", "Lidah Mertua", "Monstera", "Sirih", "Lavender", 
+                "Tulip", "Sakura", "Teratai", "Bougenville", "Bambu", "Kelapa", "Mangga", "Jati", "Mahoni", "Pinus", 
+                "Cemara", "Akasia", "Eukaliptus", "Teh", "Kopi", "Kakao", "Padi", "Jagung", "Gandum", "Tebu", 
+                "Kapas", "Cengkeh", "Pala", "Lada", "Kayu Manis", "Jahe", "Kunyit", "Kencur", "Temulawak", "Sereh", 
+                "Pandan", "Suji", "Daun Mint", "Kemangi", "Selasih", "Pohon Beringin", "Pohon Flamboyan", 
+                "Pohon Kamboja", "Pohon Tabebuya", "Pohon Angsana", "Pohon Trembesi"
+            ],
+            "Nama Kota": [
+                "Jakarta", "Surabaya", "Bandung", "Yogyakarta", "Bali", "Singapura", "Tokyo", "Osaka", "Seoul", 
+                "Busan", "Beijing", "Shanghai", "Bangkok", "Kuala Lumpur", "Manila", "New York", "Los Angeles", 
+                "Chicago", "London", "Paris", "Berlin", "Madrid", "Roma", "Moskow", "Dubai", "Abu Dhabi", 
+                "Sydney", "Melbourne", "Toronto", "Vancouver", "Medan", "Makassar", "Semarang", "Palembang", 
+                "Bandar Lampung", "Hanoi", "Taipei", "Hong Kong", "Makau", "Istanbul", "Kairo", "Cape Town", 
+                "Nairobi", "Delhi", "Mumbai", "Sao Paulo", "Buenos Aires", "Mexico City"
+            ],
+            "Penyakit": [
+                "Flu", "Batuk", "Demam", "Pilek", "Asma", "Tifus", "DBD", "Malaria", "Cacar Air", "Campak", 
+                "Anemia", "Diabetes", "Hipertensi", "Gastritis", "Maag", "Sinusitis", "Bronkitis", "Pneumonia", 
+                "Hepatitis", "Tuberkulosis", "Covid-19", "Migrain", "Vertigo", "Skoliosis", "Osteoporosis", 
+                "Katarak", "Glaukoma", "Rabies", "Kolera", "Disentri", "Asam Urat", "Kolesterol", "Jantung Koroner", 
+                "Stroke", "Epilepsi", "Parkinson", "Alzheimer", "Autisme", "Down Syndrome", "Thalasemia", 
+                "Hemofilia", "Leukimia", "Limfoma", "Melanoma", "Kanker Serviks", "Kanker Payudara", "Kanker Paru", 
+                "Kanker Kulit", "Kanker Usus", "Kanker Prostat"
+            ],
+            "Karakter Film/Game": [
+                "Mario", "Luigi", "Sonic", "Link", "Zelda", "Pikachu", "Ash Ketchum", "Naruto", "Sasuke", "Luffy", 
+                "Zoro", "Goku", "Vegeta", "Tanjiro", "Nezuko", "Iron Man", "Spider-Man", "Batman", "Superman", 
+                "Wonder Woman", "Elsa", "Anna", "Shrek", "Woody", "Buzz Lightyear", "Lightning McQueen", "Steve", 
+                "Alex", "Master Chief", "Kratos", "Thor", "Loki", "Captain America", "Black Panther", "Deadpool", 
+                "Wolverine", "Cyclops", "Storm", "Jean Grey", "Magneto", "Professor X", "Joker", "Harley Quinn", 
+                "Poison Ivy", "Penguin", "Riddler", "Bane", "Catwoman", "Nightwing", "Robin"
+            ],
+            "Nama Hewan": [
+                "Kucing", "Anjing", "Kelinci", "Hamster", "Sapi", "Kuda", "Kambing", "Ayam", "Bebek", "Burung", 
+                "Elang", "Merpati", "Harimau", "Singa", "Gajah", "Zebra", "Jerapah", "Panda", "Koala", "Kanguru", 
+                "Serigala", "Rubah", "Beruang", "Lumba-Lumba", "Paus", "Hiu", "Gurita", "Ular", "Buaya", "Komodo", 
+                "Orangutan", "Gorila", "Simpanse", "Kera", "Kupu-Kupu", "Lebah", "Semut", "Belalang", "Jangkrik", 
+                "Cacing", "Siput", "Keong", "Kerang", "Cumi", "Bintang Laut", "Ubur-Ubur", "Penyu", "Kura-Kura", 
+                "Cacing Tanah", "Capung"
+            ],
+            "Mata Pelajaran": [
+                "Matematika", "Bahasa Indonesia", "Bahasa Inggris", "IPA", "IPS", "PPKn", "Informatika", 
+                "Seni Budaya", "PJOK", "Prakarya", "Biologi", "Fisika", "Kimia", "Ekonomi", "Geografi", "Sejarah", 
+                "Sosiologi", "Antropologi", "Akuntansi", "Bahasa Jepang", "Bahasa Korea", "Bahasa Mandarin", 
+                "Bahasa Arab", "Sastra Indonesia", "Sastra Inggris", "Astronomi", "Statistika", "Kewirausahaan", 
+                "Pendidikan Agama", "Logika", "Filosofi", "Psikologi", "Hukum", "Politik", "Administrasi", 
+                "Manajemen", "Pemasaran", "Perpajakan", "Auditing", "Keuangan", "Investasi", "Perbankan", 
+                "Multimedia", "Teknik Sipil", "Teknik Mesin", "Teknik Elektro", "Teknik Komputer", "Robotika", 
+                "Kecerdasan Buatan", "Data Science"
+            ],
+            "Kendaraan": [
+                "Mobil", "Motor", "Bus", "Truk", "Sepeda", "Kereta Api", "Pesawat", "Helikopter", "Kapal Laut", "Perahu", 
+                "Kapal Selam", "Becak", "Delman", "Skateboard", "Skuter", "ATV", "Taksi", "Ambulans", "Mobil Polisi", 
+                "Mobil Pemadam", "Jet Tempur", "Roket", "Balon Udara", "Yacht", "Feri", "Speedboat", "Bajaj", "Angkot", 
+                "MRT", "LRT", "Monorel", "Traktor", "Excavator", "Bulldozer", "Forklift", "Crane", "Mobil Balap", 
+                "Formula 1", "Go-Kart", "Tank", "Sepeda Listrik", "Motor Listrik", "Segway", "Drone", "Hovercraft", 
+                "Kereta Cepat", "Trem", "Limusin", "Pickup", "Van"
+            ],
+            "Olahraga": [
+                "Sepak Bola", "Basket", "Voli", "Badminton", "Tenis", "Tenis Meja", "Renang", "Atletik", "Lari", "Maraton", 
+                "Futsal", "Baseball", "Softball", "Rugby", "Golf", "Catur", "Panahan", "Tinju", "Karate", "Taekwondo", 
+                "Judo", "Gulat", "Anggar", "Senam", "Skateboard", "Surfing", "Selancar Angin", "Menyelam", "Polo Air", 
+                "Hoki", "Kriket", "Biliar", "Bowling", "Sepeda BMX", "Balap Sepeda", "Triathlon", "Mendaki Gunung", 
+                "Arung Jeram", "Parkour", "E-Sports", "Sepak Takraw", "Pencak Silat", "Muay Thai", "Kickboxing"
+            ],
+            "Negara": [
+                "Indonesia", "Jepang", "Korea Selatan", "China", "India", "Amerika Serikat", "Kanada", "Brasil", "Argentina", 
+                "Inggris", "Prancis", "Jerman", "Italia", "Spanyol", "Belanda", "Belgia", "Swiss", "Rusia", "Ukraina", "Turki", 
+                "Mesir", "Arab Saudi", "UEA", "Qatar", "Thailand", "Vietnam", "Malaysia", "Singapura", "Filipina", "Australia", 
+                "Selandia Baru", "Afrika Selatan", "Nigeria", "Kenya", "Maroko", "Pakistan", "Bangladesh", "Nepal", "Bhutan", 
+                "Mongolia", "Chile", "Peru", "Meksiko", "Kuba", "Yunani", "Portugal", "Swedia", "Norwegia", "Finlandia", "Denmark"
+            ],
+            "Tempat": [
+                "Sekolah", "Rumah", "Kantor", "Rumah Sakit", "Bandara", "Terminal", "Pelabuhan", "Stasiun", "Perpustakaan", 
+                "Mall", "Pasar", "Toko", "Restoran", "Kafe", "Hotel", "Pantai", "Gunung", "Hutan", "Danau", "Sungai", 
+                "Air Terjun", "Kebun Binatang", "Museum", "Bioskop", "Stadion", "Masjid", "Gereja", "Pura", "Vihara", 
+                "Taman", "Lapangan", "Kolam Renang", "Gedung DPR", "Bank", "Kantor Pos", "Penjara", "Laboratorium", 
+                "Universitas", "SPBU", "Bengkel", "Pabrik", "Gudang", "Sawah", "Peternakan", "Akuarium", "Planetarium", 
+                "Arena Bermain", "Waterpark", "Arena Es", "Taman Nasional"
+            ],
+            "Game Populer": [
+                "Minecraft", "Roblox", "Free Fire", "Mobile Legends", "PUBG Mobile", "Valorant", "Dota 2", "CS2", "Fortnite", 
+                "Among Us", "Clash of Clans", "Clash Royale", "Brawl Stars", "Genshin Impact", "Honkai Star Rail", "Pokémon GO", 
+                "Candy Crush", "Subway Surfers", "Temple Run", "Stumble Guys", "FIFA", "eFootball", "GTA V", "Red Dead Redemption", 
+                "Terraria", "Hollow Knight", "Undertale", "Geometry Dash", "Plants vs Zombies", "The Sims", "Animal Crossing", 
+                "Fall Guys", "Apex Legends", "Rocket League", "Overwatch", "Rainbow Six Siege", "Elden Ring", "Dark Souls", 
+                "Zelda", "Mario Kart", "Sonic Mania", "Pokémon Scarlet", "Pokémon Violet", "League of Legends", "Teamfight Tactics", 
+                "World of Warcraft", "Hearthstone", "Palworld", "ARK", "Monster Hunter"
+            ],
+            "Nama Aplikasi": [
+                "WhatsApp", "Instagram", "TikTok", "YouTube", "Facebook", "X", "Telegram", "Discord", "LINE", "Snapchat", 
+                "Messenger", "Gmail", "Google Maps", "Google Drive", "Google Meet", "Zoom", "Microsoft Teams", "Spotify", 
+                "Netflix", "Disney+", "CapCut", "Canva", "PicsArt", "Lightroom", "VSCO", "Shopee", "Tokopedia", "Lazada", 
+                "Blibli", "Bukalapak", "Gojek", "Grab", "Traveloka", "Dana", "OVO", "GoPay", "LinkAja", "Duolingo", 
+                "Google Classroom", "ChatGPT", "Gemini", "Threads", "Reddit", "Pinterest"
+            ],
+            "Bagian Tubuh": [
+                "Kepala", "Rambut", "Dahi", "Alis", "Mata", "Bulu Mata", "Telinga", "Hidung", "Pipi", "Mulut", "Bibir", "Gigi", 
+                "Lidah", "Dagu", "Leher", "Bahu", "Dada", "Punggung", "Perut", "Pinggang", "Lengan", "Siku", "Pergelangan Tangan", 
+                "Tangan", "Jari Tangan", "Ibu Jari", "Kuku", "Paha", "Lutut", "Betis", "Pergelangan Kaki", "Kaki", "Jari Kaki", 
+                "Tumit", "Telapak Tangan", "Telapak Kaki", "Kulit", "Otot", "Tulang", "Sendi", "Jantung", "Paru-Paru", "Hati", 
+                "Ginjal", "Lambung", "Usus", "Otak", "Tenggorokan", "Rahang", "Tulang Belakang"
+            ],
+            "Fenomena Alam": [
+                "Pelangi", "Aurora", "Gerhana Matahari", "Gerhana Bulan", "Pasang Laut", "Surut Laut", "Gempa Bumi", "Tsunami", 
+                "Letusan Gunung Api", "Tanah Longsor", "Angin Puting Beliung", "Tornado", "Siklon", "Badai Tropis", "Petir", 
+                "Kilat", "Guntur", "Hujan", "Hujan Es", "Salju", "Embun", "Kabut", "Awan", "Gelombang Laut", "Arus Laut", 
+                "El Nino", "La Nina", "Halo Matahari", "Halo Bulan", "Fatamorgana", "Gemerlap Bintang", "Supermoon", 
+                "Hujan Meteor", "Supernova", "Lubang Hitam", "Komet Melintas", "Bintang Jatuh", "Erosi", "Abrasi", 
+                "Sedimentasi", "Kekeringan", "Banjir", "Kebakaran Hutan", "Angin Muson", "Ombak Besar", "Gelombang Panas", 
+                "Gelombang Dingin", "Cuaca Ekstrem", "Hujan Abu Vulkanik", "Gempa Vulkanik"
+            ],
+            "Genre Musik": [
+                "Pop", "Rock", "Jazz", "Blues", "Klasik", "Dangdut", "Koplo", "Keroncong", "Hip Hop", "Rap", "R&B", "EDM", 
+                "House", "Techno", "Reggae", "Ska", "Metal", "Punk", "Indie", "Folk", "Country", "Gospel", "Orkestra", 
+                "Lo-Fi", "K-Pop", "J-Pop", "Ballad", "Disco", "Funk", "Soul"
+            ],
+            "Genre Film": [
+                "Aksi", "Petualangan", "Komedi", "Horor", "Thriller", "Misteri", "Fantasi", "Fiksi Ilmiah", "Drama", 
+                "Romantis", "Musikal", "Animasi", "Superhero", "Perang", "Sejarah", "Dokumenter", "Kriminal", 
+                "Keluarga", "Psikologi", "Survival", "Bencana", "Zombie", "Detektif", "Barat", "Noir", 
+                "Mockumentary", "Satir", "Biografi", "Remaja", "Epik"
+            ],
+            "Genre Buku": [
+                "Novel", "Cerpen", "Puisi", "Komik", "Manga", "Fantasi", "Misteri", "Horor", "Romantis", "Petualangan", 
+                "Sejarah", "Biografi", "Autobiografi", "Ensiklopedia", "Dongeng", "Fabel", "Mitologi", "Drama", 
+                "Thriller", "Fiksi Ilmiah", "Motivasi", "Pendidikan", "Agama", "Psikologi", "Kesehatan", "Bisnis", 
+                "Ekonomi", "Politik", "Filosofi", "Sastra"
+            ],
+            "Unsur Kimia": [
+                "Hidrogen", "Helium", "Litium", "Berilium", "Boron", "Karbon", "Nitrogen", "Oksigen", "Fluorin", "Neon", 
+                "Natrium", "Magnesium", "Aluminium", "Silikon", "Fosfor", "Sulfur", "Klorin", "Argon", "Kalium", "Kalsium", 
+                "Skandium", "Titanium", "Vanadium", "Kromium", "Mangan", "Besi", "Kobalt", "Nikel", "Tembaga", "Seng", 
+                "Galium", "Germanium", "Arsen", "Selenium", "Bromin", "Kripton", "Perak", "Emas", "Platina", "Raksa", 
+                "Timbal", "Uranium", "Radium", "Radon", "Neptunium", "Plutonium", "Amerisium", "Curium", "Einsteinium", "Oganesson"
+            ],
+            "Mata Uang Negara": [
+                "Rupiah", "Dolar AS", "Euro", "Yen", "Won", "Yuan", "Ringgit", "Baht", "Peso", "Rupee", "Pound Sterling", 
+                "Franc Swiss", "Dolar Kanada", "Dolar Australia", "Dolar Singapura", "Dirham", "Riyal", "Dinar", "Rubel", 
+                "Krona", "Krone", "Forint", "Zloty", "Lira Turki", "Rand", "Dong", "Kyat", "Tenge", "Som", "Tugrik", 
+                "Lek", "Dram", "Lev", "Kuna", "Koruna", "Quetzal", "Balboa", "Sol", "Guarani", "Bolivar", "Real", 
+                "Peso Argentina", "Peso Chili", "Peso Meksiko", "Shilling Kenya", "Shilling Uganda", "Shilling Tanzania", 
+                "Afghani", "Manat", "Lari"
+            ],
+            "Huruf Alphabet": [
+                "A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W", "X", "Y", "Z"
+            ],
+            "Hari Besar Nasional": [
+                "Tahun Baru Masehi", "Isra Mikraj", "Imlek", "Nyepi", "Wafat Isa Almasih", "Paskah", "Hari Kartini", 
+                "Hari Pendidikan Nasional", "Hari Buruh", "Hari Kebangkitan Nasional", "Hari Lahir Pancasila", 
+                "Idul Adha", "Tahun Baru Islam", "Hari Anak Nasional", "Hari Pramuka", "Hari Kemerdekaan RI", 
+                "Maulid Nabi", "Hari Kesaktian Pancasila", "Hari Batik Nasional", "Hari Sumpah Pemuda", 
+                "Hari Pahlawan", "Hari Guru Nasional", "Natal", "Hari Ibu", "Hari Kesehatan Nasional", 
+                "Hari Buku Nasional", "Hari Lingkungan Hidup", "Hari Bumi", "Hari Air Sedunia", "Hari Bahasa Ibu", 
+                "Hari Musik Nasional", "Hari Film Nasional", "Hari Pers Nasional", "Hari Olahraga Nasional", 
+                "Hari Santri", "Hari Tani Nasional", "Hari Nelayan", "Hari Statistik Nasional", "Hari Museum", 
+                "Hari Pelanggan Nasional", "Hari Pos Nasional", "Hari Kebangkitan Teknologi", "Hari Cinta Puspa dan Satwa", 
+                "Hari Pangan Sedunia", "Hari Donor Darah", "Hari Antikorupsi", "Hari HAM", "Hari Koperasi", 
+                "Hari Veteran Nasional", "Hari Pajak"
+            ],
+            "Permata & Perhiasan": [
+                "Berlian", "Intan", "Emas", "Perak", "Platina", "Ruby", "Safir", "Zamrud", "Topaz", "Opal", "Giok", 
+                "Mutiara", "Amethyst", "Garnet", "Aquamarine", "Tanzanite", "Turquoise", "Onyx", "Citrine", "Jadeite", 
+                "Alexandrite", "Moonstone", "Sunstone", "Spinel", "Peridot", "Zircon", "Lapis Lazuli", "Malachite", 
+                "Agate", "Carnelian", "Jasper", "Obsidian", "Labradorite", "Morganite", "Kunzite", "Beryl", "Coral", 
+                "Amber", "Quartz", "Rose Quartz", "Smoky Quartz", "Black Diamond", "White Sapphire", "Fire Opal", 
+                "Bloodstone", "Chrysoberyl", "Rhodonite", "Serpentine", "Tourmaline", "Emerald"
+            ],
+            // 4 TEMA TAMBAHAN BARU
+            "Makhluk Mitologi": [
+                "Naga", "Phoenix", "Pegasus", "Unicorn", "Griffin", "Kraken", "Hydra", "Minotaur", "Centaur", "Cyclops", 
+                "Medusa", "Cerberus", "Chimera", "Sphinx", "Mermaid", "Siren", "Yeti", "Bigfoot", "Werewolf", "Vampire", 
+                "Banshee", "Goblin", "Troll", "Ogre", "Elf", "Dwarf", "Fairy", "Pixie", "Leprechaun", "Gorgon", 
+                "Harpy", "Basilisk", "Manticore", "Djinn", "Ifrit", "Roc", "Kitsune", "Kappa", "Oni", "Tengu", 
+                "Nian", "Qilin", "Garuda", "Jatayu", "Naga Basuki", "Barong", "Rangda", "Anubis", "Fenrir", "Jormungandr"
+            ],
+            "Hobi": [
+                "Membaca", "Menulis", "Menggambar", "Mewarnai", "Melukis", "Bermain Game", "Memasak", "Membuat Kue", "Berkebun", "Memancing", 
+                "Bersepeda", "Jogging", "Renang", "Fotografi", "Videografi", "Menyanyi", "Menari", "Bermain Gitar", "Bermain Piano", "Bermain Drum", 
+                "Bermain Biola", "Koleksi Koin", "Koleksi Perangko", "Origami", "Merajut", "Menjahit", "Camping", "Hiking", "Panjat Tebing", "Birdwatching", 
+                "Bermain Catur", "Bermain Rubik", "Coding", "Desain Grafis", "Editing Video", "Streaming", "Blogging", "Vlogging", "Kaligrafi", "Kerajinan Tangan", 
+                "Memahat", "Bermain Basket", "Bermain Sepak Bola", "Badminton", "Skateboard", "Bermain Lego", "Membaca Komik", "Menonton Film", "Koleksi Action Figure", "Astronomi"
+            ],
+            "Merek Global": [
+                "Apple", "Samsung", "Google", "Microsoft", "Amazon", "Meta", "Tesla", "Sony", "Nintendo", "Xiaomi", 
+                "Oppo", "Vivo", "Huawei", "Lenovo", "Asus", "Acer", "Dell", "HP", "Intel", "AMD", 
+                "Nvidia", "Toyota", "Honda", "BMW", "Mercedes-Benz", "Audi", "Ferrari", "Lamborghini", "Porsche", "Nissan", 
+                "Adidas", "Nike", "Puma", "Reebok", "Uniqlo", "Zara", "H&M", "Coca-Cola", "Pepsi", "McDonald's", 
+                "KFC", "Starbucks", "Burger King", "Subway", "Netflix", "Spotify", "TikTok", "YouTube", "LEGO", "IKEA"
+            ],
+            "Destinasi Terkenal": [
+                "Bali", "Raja Ampat", "Borobudur", "Prambanan", "Bromo", "Labuan Bajo", "Danau Toba", "Mandalika", "Yogyakarta", "Bunaken", 
+                "Menara Eiffel", "Taj Mahal", "Colosseum", "Big Ben", "Stonehenge", "Machu Picchu", "Patung Liberty", "Grand Canyon", "Niagara Falls", "Yellowstone", 
+                "Santorini", "Mykonos", "Venice", "Paris", "London", "Tokyo", "Kyoto", "Osaka", "Seoul", "Jeju", 
+                "Great Wall", "Forbidden City", "Shanghai Disneyland", "Marina Bay Sands", "Gardens by the Bay", "Burj Khalifa", "Palm Jumeirah", "Petra", "Pyramids of Giza", "Cappadocia", 
+                "Maldives", "Phuket", "Mount Fuji", "Sydney Opera House", "Great Barrier Reef", "Times Square", "Central Park", "Hollywood", "Universal Studios", "Disneyland"
+            ]
+        };
+
+        const themeIcons = {
+            "Rasa": { icon: "fa-pepper-hot", color: "text-red-500", bg: "bg-red-50" },
+            "Objek Luar Angkasa": { icon: "fa-user-astronaut", color: "text-blue-500", bg: "bg-blue-50" },
+            "Bangun Ruang/Datar": { icon: "fa-shapes", color: "text-purple-500", bg: "bg-purple-50" },
+            "Cuaca": { icon: "fa-cloud-sun-rain", color: "text-amber-500", bg: "bg-amber-50" },
+            "Makanan": { icon: "fa-hamburger", color: "text-rose-500", bg: "bg-rose-50" },
+            "Minuman": { icon: "fa-glass-cheers", color: "text-cyan-500", bg: "bg-cyan-50" },
+            "Artis Populer": { icon: "fa-microphone", color: "text-fuchsia-500", bg: "bg-fuchsia-50" },
+            "Nama Barang": { icon: "fa-box-open", color: "text-slate-500", bg: "bg-slate-50" },
+            "Pekerjaan": { icon: "fa-briefcase", color: "text-indigo-500", bg: "bg-indigo-50" },
+            "Warna": { icon: "fa-palette", color: "text-teal-500", bg: "bg-teal-50" },
+            "Lagu": { icon: "fa-music", color: "text-violet-500", bg: "bg-violet-50" },
+            "Simbol": { icon: "fa-icons", color: "text-pink-500", bg: "bg-pink-50" },
+            "Sayur/Buah": { icon: "fa-apple-alt", color: "text-green-500", bg: "bg-green-50" },
+            "Tanaman": { icon: "fa-seedling", color: "text-emerald-500", bg: "bg-emerald-50" },
+            "Nama Kota": { icon: "fa-city", color: "text-sky-500", bg: "bg-sky-50" },
+            "Penyakit": { icon: "fa-shield-virus", color: "text-orange-500", bg: "bg-orange-50" },
+            "Karakter Film/Game": { icon: "fa-gamepad", color: "text-indigo-600", bg: "bg-indigo-50" },
+            "Nama Hewan": { icon: "fa-paw", color: "text-amber-700", bg: "bg-amber-50" },
+            "Mata Pelajaran": { icon: "fa-book-reader", color: "text-lime-600", bg: "bg-lime-50" },
+            "Kendaraan": { icon: "fa-car", color: "text-sky-600", bg: "bg-sky-50" },
+            "Olahraga": { icon: "fa-volleyball", color: "text-emerald-600", bg: "bg-emerald-50" },
+            "Negara": { icon: "fa-globe", color: "text-indigo-500", bg: "bg-indigo-50" },
+            "Tempat": { icon: "fa-map-pin", color: "text-rose-500", bg: "bg-rose-50" },
+            "Game Populer": { icon: "fa-headset", color: "text-violet-600", bg: "bg-violet-50" },
+            "Nama Aplikasi": { icon: "fa-mobile-screen-button", color: "text-blue-500", bg: "bg-blue-50" },
+            "Bagian Tubuh": { icon: "fa-hand", color: "text-orange-500", bg: "bg-orange-50" },
+            "Fenomena Alam": { icon: "fa-cloud-bolt", color: "text-cyan-600", bg: "bg-cyan-50" },
+            "Genre Musik": { icon: "fa-guitar", color: "text-amber-600", bg: "bg-amber-50" },
+            "Genre Film": { icon: "fa-film", color: "text-red-500", bg: "bg-red-50" },
+            "Genre Buku": { icon: "fa-book", color: "text-lime-700", bg: "bg-lime-50" },
+            "Unsur Kimia": { icon: "fa-flask-vial", color: "text-emerald-500", bg: "bg-emerald-50" },
+            "Mata Uang Negara": { icon: "fa-money-bill-wave", color: "text-teal-600", bg: "bg-teal-50" },
+            "Huruf Alphabet": { icon: "fa-font", color: "text-indigo-600", bg: "bg-indigo-50" },
+            "Hari Besar Nasional": { icon: "fa-flag", color: "text-red-600", bg: "bg-red-50" },
+            "Permata & Perhiasan": { icon: "fa-gem", color: "text-fuchsia-500", bg: "bg-fuchsia-50" },
+            // IKON-IKON BARU
+            "Makhluk Mitologi": { icon: "fa-dragon", color: "text-amber-800", bg: "bg-amber-50" },
+            "Hobi": { icon: "fa-bullseye", color: "text-teal-600", bg: "bg-teal-50" },
+            "Merek Global": { icon: "fa-globe-americas", color: "text-blue-600", bg: "bg-blue-50" },
+            "Destinasi Terkenal": { icon: "fa-umbrella-beach", color: "text-sky-500", bg: "bg-sky-50" },
+            "Nama Anggota": { icon: "fa-users-cog", color: "text-blue-600", bg: "bg-blue-50" }
+        };
+
+        const wheelColors = [
+            "#ef4444", "#f97316", "#f59e0b", "#eab308", "#84cc16",
+            "#10b981", "#06b6d4", "#3b82f6", "#6366f1", "#8b5cf6",
+            "#d946ef", "#ec4899", "#f43f5e", "#14b8a6", "#a855f7"
+        ];
+
+        // GEMINI API UTILITY
+        const apiKey = "";
+        async function askGeminiForClue(category, word, role, diff, botName, clueNum) {
+            const systemPrompt = "Kamu adalah bot asisten game party bernama Spy Impostor di atas awan. Jawablah secara singkat dalam Bahasa Indonesia, maksimal 1 kalimat bergaya misterius atau memberi ciri-ciri tersirat.";
+            const userPrompt = `Nama bot: ${botName}. Kategori: "${category}". Peran: ${role}. Kata kunci milikmu: "${word}". Kesulitan: ${diff}. Berikan petunjuk ${clueNum} tersirat tentang kata tersebut TANPA menyebutkan kata kunci "${word}" secara langsung! Jawab dalam 1 kalimat pendek.`;
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: userPrompt }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] }
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const res = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) {
+                        const data = await res.json();
+                        const answer = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                        if (answer) return answer.trim();
+                    }
+                } catch (e) {
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+            return null;
+        }
+
+        function getSmartRuleBasedClue(category, word, role, botName, clueNum) {
+            if (role === "Spy") {
+                return clueNum === 1
+                    ? `[${botName}]: "Benda atau konsep ini sangat akrab di telinga kita, tapi bentuknya sedikit berbeda dari mayoritas."`
+                    : `[${botName}]: "Berfungsi mirip dengan benda kalian, tetapi memiliki penulisan atau ciri khusus berbeda."`;
+            } else {
+                return clueNum === 1
+                    ? `[${botName}]: "Kata kunci ini diawali huruf '${word.charAt(0)}' dan berpusat pada tema ${category}."`
+                    : `[${botName}]: "Kegunaan atau tampilannya sangat lazim kita jumpai dalam kehidupan sehari-hari."`;
+            }
+        }
+
+        // STATE MANAGEMENT
+        let gameConfig = {
+            humans: 4,
+            ais: 1,
+            aiDifficulty: "Normal",
+            spiesCount: 1,
+            maxRounds: 3,
+            enabledSpecialRoles: []
+        };
+
+        let players = [];
+        let activeTheme = "";
+        let selectedPair = null;
+        let currentRevealIdx = 0;
+        let isAutoSave = false;
+        let countdownTimer = null;
+        let secondsLeft = 90;
+        let timerRunning = false;
+        let currentRound = 1;
+        let chosenFirstSpeaker = "";
+        let speakerMethod = "Acak / Random";
+        let selectedVotes = [];
+        let spunThemeTemp = "";
+
+        // Status Efek Guardian
+        let protectedPlayerName = ""; 
+        let guardianUsedThisGame = false;
+
+        // Status Mutant
+        let mutantTransformed = false;
+
+        // Status Gambler
+        let gamblerPrediction = ""; 
+        let gamblerPlayerName = "";
+
+        // Alur Komandan
+        let komandanArah = "Searah Jarum Jam"; 
+
+        // Tema Kustom Tambahan (Auto Save)
+        let customThemes = {}; 
+
+        window.onload = function() {
+            loadConfigAndNames();
+            loadCustomThemes();
+            buildThemesList();
+            initWheel();
+        };
+
+        // CUSTOM NOTIFICATION SYSTEM
+        function showCustomAlert(message, type = "info") {
+            const modal = document.getElementById("custom-alert");
+            const msgText = document.getElementById("alert-message");
+            const iconBox = document.getElementById("alert-icon");
+            
+            msgText.innerHTML = message;
+            
+            if (type === "warning") {
+                iconBox.className = "w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-xl mx-auto";
+                iconBox.innerHTML = '<i class="fas fa-exclamation-triangle"></i>';
+            } else if (type === "danger") {
+                iconBox.className = "w-12 h-12 bg-rose-100 text-rose-600 rounded-full flex items-center justify-center text-xl mx-auto";
+                iconBox.innerHTML = '<i class="fas fa-skull"></i>';
+            } else {
+                iconBox.className = "w-12 h-12 bg-sky-100 text-sky-600 rounded-full flex items-center justify-center text-xl mx-auto";
+                iconBox.innerHTML = '<i class="fas fa-info-circle"></i>';
+            }
+            
+            modal.classList.remove("hidden");
+        }
+
+        function closeCustomAlert() {
+            document.getElementById("custom-alert").classList.add("hidden");
+        }
+
+        // TEMA KUSTOM: PENYIMPANAN DAN DRAW UTILITIES (AUTO SAVE)
+        function saveCustomTheme() {
+            const titleInput = document.getElementById("custom-theme-title");
+            const wordsInput = document.getElementById("custom-theme-words");
+
+            const title = titleInput.value.trim();
+            const rawWords = wordsInput.value.trim();
+
+            if (!title) {
+                showCustomAlert("Silakan tentukan judul tema kustom Anda terlebih dahulu!", "warning");
+                return;
+            }
+
+            const wordsArray = rawWords.split(/[,\n]+/).map(w => w.trim()).filter(w => w.length > 0);
+
+            if (wordsArray.length < 5) {
+                showCustomAlert("Tema kustom harus berisikan minimal 5 kata kunci agar game berjalan seimbang!", "warning");
+                return;
+            }
+
+            customThemes[title] = wordsArray;
+            localStorage.setItem("spy_impostor_custom_themes_v13", JSON.stringify(customThemes));
+
+            showCustomAlert(`Tema kustom "<strong>${title}</strong>" berhasil disimpan dan diintegrasikan!`, "success");
+            
+            titleInput.value = "";
+            wordsInput.value = "";
+
+            buildThemesList();
+            initWheel();
+        }
+
+        function loadCustomThemes() {
+            const saved = localStorage.getItem("spy_impostor_custom_themes_v13");
+            if (saved) {
+                customThemes = JSON.parse(saved);
+            }
+        }
+
+        function deleteCustomTheme(title, event) {
+            if (event) event.stopPropagation(); 
+            delete customThemes[title];
+            localStorage.setItem("spy_impostor_custom_themes_v13", JSON.stringify(customThemes));
+            showCustomAlert(`Tema kustom "${title}" berhasil dihapus.`, "info");
+            buildThemesList();
+            initWheel();
+        }
+
+        // AMBIL BATAS PERAN BERDASARKAN PARAMETER
+        function getRoleLimit(totalPlayers) {
+            if (totalPlayers < 4) return 0;
+            if (totalPlayers >= 4 && totalPlayers <= 5) return 1;
+            if (totalPlayers >= 6 && totalPlayers <= 7) return 2;
+            if (totalPlayers >= 8 && totalPlayers <= 9) return 3;
+            if (totalPlayers >= 10 && totalPlayers <= 12) return 4;
+            if (totalPlayers >= 13 && totalPlayers <= 15) return 5;
+            return 6; 
+        }
+
+        // LOAD GAME CONFIG
+        function loadConfigAndNames() {
+            const saved = localStorage.getItem("spy_impostor_autosave_v13_stable");
+            if (saved) {
+                const data = JSON.parse(saved);
+                gameConfig = data.config || gameConfig;
+                isAutoSave = true;
+                const btn = document.getElementById("btn-autosave");
+                btn.className = "text-[9px] font-black uppercase px-2.5 py-1 bg-sky-500/20 text-sky-500 rounded-full flex items-center gap-1";
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Auto Save On';
+            }
+            updateConfigUI();
+        }
+
+        function saveConfigAndNames() {
+            if (!isAutoSave) return;
+            const dataToSave = {
+                config: gameConfig,
+                names: players.filter(p => !p.isAi).map(p => p.name)
+            };
+            localStorage.setItem("spy_impostor_autosave_v13_stable", JSON.stringify(dataToSave));
+        }
+
+        function toggleAutoSave() {
+            isAutoSave = !isAutoSave;
+            const btn = document.getElementById("btn-autosave");
+            if (isAutoSave) {
+                btn.className = "text-[9px] font-black uppercase px-2.5 py-1 bg-sky-500/20 text-sky-500 rounded-full flex items-center gap-1";
+                btn.innerHTML = '<i class="fas fa-check-circle"></i> Auto Save On';
+                saveConfigAndNames();
+            } else {
+                btn.className = "text-[9px] font-black uppercase px-2.5 py-1 bg-slate-200 text-slate-500 rounded-full flex items-center gap-1";
+                btn.innerHTML = '<i class="fas fa-save"></i> Auto Save Off';
+                localStorage.removeItem("spy_impostor_autosave_v13_stable");
+            }
+        }
+
+        function updateCfg(field, amount) {
+            if (field === "humans") {
+                gameConfig.humans = Math.max(1, gameConfig.humans + amount);
+            } else if (field === "ais") {
+                gameConfig.ais = Math.max(0, gameConfig.ais + amount);
+            } else if (field === "spies") {
+                gameConfig.spiesCount = Math.max(1, gameConfig.spiesCount + amount);
+            } else if (field === "rounds") {
+                gameConfig.maxRounds = Math.max(1, gameConfig.maxRounds + amount);
+            }
+
+            const total = gameConfig.humans + gameConfig.ais;
+            if (gameConfig.spiesCount >= total) {
+                gameConfig.spiesCount = total - 1;
+            }
+            if (gameConfig.spiesCount < 1) gameConfig.spiesCount = 1;
+
+            const limit = getRoleLimit(total);
+            while (gameConfig.enabledSpecialRoles.length > limit) {
+                gameConfig.enabledSpecialRoles.pop();
+            }
+
+            updateConfigUI();
+            saveConfigAndNames();
+        }
+
+        function updateConfigUI() {
+            const total = gameConfig.humans + gameConfig.ais;
+            const limit = getRoleLimit(total);
+
+            document.getElementById("ui-humans").textContent = gameConfig.humans;
+            document.getElementById("ui-ais").textContent = gameConfig.ais;
+            document.getElementById("ui-spies").textContent = gameConfig.spiesCount;
+            document.getElementById("ui-rounds").textContent = gameConfig.maxRounds;
+
+            document.getElementById("ui-roles-limit-info").textContent = `Batas Peran Spesial: Maksimal ${limit} Peran (${total} Pemain)`;
+
+            const diffRow = document.getElementById("ai-diff-row");
+            if (gameConfig.ais > 0) {
+                diffRow.classList.remove("hidden");
+            } else {
+                diffRow.classList.add("hidden");
+            }
+
+            document.querySelectorAll(".role-badge").forEach(badge => {
+                const role = badge.id.replace("role-", "");
+                
+                if (role === "Mutant" && total <= 8) {
+                    badge.style.opacity = "0.4";
+                    badge.style.pointerEvents = "none";
+                    if (gameConfig.enabledSpecialRoles.includes("Mutant")) {
+                        const idx = gameConfig.enabledSpecialRoles.indexOf("Mutant");
+                        gameConfig.enabledSpecialRoles.splice(idx, 1);
+                    }
+                } else {
+                    badge.style.opacity = "1";
+                    badge.style.pointerEvents = "auto";
+                }
+
+                if (gameConfig.enabledSpecialRoles.includes(role)) {
+                    badge.classList.add("active");
+                } else {
+                    badge.classList.remove("active");
+                }
+            });
+            document.getElementById("active-roles-count").textContent = `${gameConfig.enabledSpecialRoles.length} ...`;
+        }
+
+        function toggleSpecialRole(roleName) {
+            const totalPlayers = gameConfig.humans + gameConfig.ais;
+            if (totalPlayers < 4) {
+                showCustomAlert("Permainan dengan total pemain di bawah 4 orang tidak diizinkan menggunakan peran spesial!", "warning");
+                return;
+            }
+
+            const index = gameConfig.enabledSpecialRoles.indexOf(roleName);
+            if (index > -1) {
+                gameConfig.enabledSpecialRoles.splice(index, 1);
+            } else {
+                const limit = getRoleLimit(totalPlayers);
+                if (gameConfig.enabledSpecialRoles.length >= limit) {
+                    showCustomAlert(`Batas maksimal untuk ${totalPlayers} pemain adalah ${limit} peran spesial!`, "warning");
+                    return;
+                }
+                gameConfig.enabledSpecialRoles.push(roleName);
+            }
+            updateConfigUI();
+            saveConfigAndNames();
+        }
+
+        function setDifficulty(level) {
+            gameConfig.aiDifficulty = level;
+            document.querySelectorAll("#ai-diff-row button").forEach(btn => {
+                btn.className = "py-1.5 text-[10px] font-bold rounded-xl border border-slate-200 bg-white text-slate-400";
+            });
+            const activeBtn = document.getElementById(`diff-${level}`);
+            activeBtn.className = "py-1.5 text-[10px] font-bold rounded-xl border border-sky-400 bg-sky-50 text-sky-500";
+            saveConfigAndNames();
+        }
+
+        // STEP 2: NAMA PEMAIN
+        function goToNamesStep() {
+            const container = document.getElementById("names-inputs");
+            container.innerHTML = "";
+
+            let savedNames = [];
+            const savedState = localStorage.getItem("spy_impostor_autosave_v13_stable");
+            if (savedState) {
+                savedNames = JSON.parse(savedState).names || [];
+            }
+
+            for (let i = 0; i < gameConfig.humans; i++) {
+                const defaultVal = savedNames[i] || `Agen ${i+1}`;
+                container.innerHTML += `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-sky-100 text-sky-500 flex items-center justify-center text-xs font-bold">${i+1}</div>
+                        <input type="text" value="${defaultVal}" class="human-name-input flex-1 px-4 py-3 bg-white border border-slate-100 rounded-2xl text-xs text-slate-700 focus:outline-none focus:border-sky-400 transition" placeholder="Nama Agen">
+                    </div>
+                `;
+            }
+
+            const aiNamesPool = ["R2D2", "JARVIS", "CORTANA", "ULTRON", "C3PO", "TARS", "GlaDOS", "BENDER", "HAL9000", "OPTIMUS"];
+            for (let i = 0; i < gameConfig.ais; i++) {
+                const name = `${aiNamesPool[i % aiNamesPool.length]} (AI)`;
+                container.innerHTML += `
+                    <div class="flex items-center gap-3 opacity-75">
+                        <div class="w-8 h-8 rounded-full bg-rose-100 text-rose-500 flex items-center justify-center text-xs font-bold"><i class="fas fa-robot"></i></div>
+                        <input type="text" value="${name}" readonly class="ai-name-input flex-1 px-4 py-3 bg-slate-50 border border-slate-100 rounded-2xl text-xs text-slate-400 outline-none">
+                    </div>
+                `;
+            }
+
+            navStep(2);
+        }
+
+        function shuffleNames() {
+            const extraNames = ["Lala", "Nana", "Sasa", "Tata", "Kiki", "Bimo", "Andra", "Salsa", "Caca", "Keanu", "Gaby", "Jojo", "Zaki", "Budi", "Siti", "Aura", "Tegar", "Rara", "Deni", "Yana", "Gilang", "Rizky", "Rian", "Dewi"];
+            document.querySelectorAll(".human-name-input").forEach(input => {
+                const rand = extraNames[Math.floor(Math.random() * extraNames.length)];
+                input.value = rand;
+            });
+        }
+
+        function goToThemesStep() {
+            players = [];
+            const humanInputs = document.querySelectorAll(".human-name-input");
+            humanInputs.forEach((input, index) => {
+                players.push({
+                    name: input.value.trim() || `Agen ${index+1}`,
+                    isAi: false,
+                    role: "Citizen", 
+                    isAlive: true,
+                    aiCluesGiven: 0,
+                    secretWord: "",
+                    secretHint: "",
+                    parasitTarget: "",
+                    originalRole: ""
+                });
+            });
+
+            const aiInputs = document.querySelectorAll(".ai-name-input");
+            aiInputs.forEach(input => {
+                players.push({
+                    name: input.value,
+                    isAi: true,
+                    role: "Citizen",
+                    isAlive: true,
+                    aiCluesGiven: 0,
+                    secretWord: "",
+                    secretHint: "",
+                    parasitTarget: "",
+                    originalRole: ""
+                });
+            });
+
+            saveConfigAndNames();
+            navStep(3);
+        }
+
+        function buildThemesList() {
+            const grid = document.getElementById("themes-grid");
+            grid.innerHTML = "";
+
+            Object.keys(customThemes).forEach(title => {
+                grid.innerHTML += `
+                    <div class="theme-btn p-4 flex flex-col items-center justify-center text-center group relative bg-amber-50/40 border-amber-200">
+                        <button onclick="deleteCustomTheme('${title}', event)" class="absolute top-2 right-2 text-rose-500 hover:text-rose-700 text-xs">
+                            <i class="fas fa-trash-can"></i>
+                        </button>
+                        <button onclick="triggerThemeSelect('${title}')" class="w-full h-full flex flex-col items-center justify-center">
+                            <div class="w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 group-hover:scale-110 transition mb-2.5">
+                                <i class="fas fa-pencil text-sm"></i>
+                            </div>
+                            <span class="text-[10px] font-extrabold text-slate-700 tracking-wide uppercase">${title}</span>
+                            <span class="text-[8px] text-slate-400 font-bold mt-1">KUSTOM</span>
+                        </button>
+                    </div>
+                `;
+            });
+
+            const categories = Object.keys(database).concat(["Nama Anggota"]);
+            categories.forEach(cat => {
+                const item = themeIcons[cat] || { icon: "fa-star", color: "text-slate-500", bg: "bg-slate-50" };
+                const finalIcon = item.icon;
+                const finalColor = item.color;
+                const finalBg = item.bg;
+
+                grid.innerHTML += `
+                    <button onclick="triggerThemeSelect('${cat}')" class="theme-btn p-4 flex flex-col items-center justify-center text-center group">
+                        <div class="w-10 h-10 rounded-full ${finalBg} flex items-center justify-center ${finalColor} group-hover:scale-110 transition mb-2.5">
+                            <i class="fas ${finalIcon} text-sm"></i>
+                        </div>
+                        <span class="text-[10px] font-extrabold text-slate-700 tracking-wide uppercase">${cat}</span>
+                    </button>
+                `;
+            });
+        }
+
+        function triggerThemeSelect(themeName) {
+            activeTheme = themeName;
+            prepareThemeSecretWords();
+            launchRevealIdentityScreen();
+        }
+
+        // SISTEM DISTRIBUSI PERAN (MANDATORY RULES & THEME ASSIGNMENT)
+        function prepareThemeSecretWords() {
+            if (customThemes[activeTheme]) {
+                const wordsList = customThemes[activeTheme];
+                const shuffledWords = [...wordsList].sort(() => Math.random() - 0.5);
+                selectedPair = {
+                    citizen: shuffledWords[0],
+                    spy: shuffledWords[1] || shuffledWords[0],
+                    hint: `Tema Kustom: ${activeTheme}.`
+                };
+            } else if (activeTheme === "Nama Anggota") {
+                const validNames = players.map(p => p.name);
+                if (validNames.length >= 2) {
+                    const shuffledNames = [...validNames].sort(() => Math.random() - 0.5);
+                    selectedPair = {
+                        citizen: shuffledNames[0],
+                        spy: shuffledNames[1],
+                        hint: "Perseteruan rahasia di antara kru penerbangan yang saling mengenal!"
+                    };
+                } else {
+                    selectedPair = {
+                        citizen: "Kapten",
+                        spy: "Copilot",
+                        hint: "Dua tokoh navigasi terkemuka di kokpit"
+                    };
+                }
+            } else {
+                const wordsList = database[activeTheme] || database["Makanan"];
+                const shuffledWords = [...wordsList].sort(() => Math.random() - 0.5);
+                
+                selectedPair = {
+                    citizen: shuffledWords[0],
+                    spy: shuffledWords[1] || shuffledWords[0],
+                    hint: `Kategori: ${activeTheme}.`
+                };
+            }
+
+            players.forEach(p => {
+                p.role = "Citizen";
+                p.isAlive = true;
+                p.secretWord = selectedPair.citizen;
+                p.secretHint = selectedPair.hint;
+                p.parasitTarget = "";
+                p.originalRole = "";
+            });
+
+            protectedPlayerName = "";
+            guardianUsedThisGame = false;
+            mutantTransformed = false;
+            gamblerPrediction = "";
+            gamblerPlayerName = "";
+            komandanArah = "Searah Jarum Jam";
+            chosenFirstSpeaker = "";
+
+            let rolesToAssign = [...gameConfig.enabledSpecialRoles];
+
+            // 1. Tentukan Spy Utama
+            let spiesAssigned = 0;
+            const spyIndices = [];
+            while (spiesAssigned < gameConfig.spiesCount) {
+                const randIdx = Math.floor(Math.random() * players.length);
+                if (players[randIdx].role === "Citizen") {
+                    players[randIdx].role = "Spy";
+                    players[randIdx].secretWord = selectedPair.spy;
+                    spyIndices.push(randIdx);
+                    spiesAssigned++;
+                }
+            }
+
+            // 2. Tentukan Peran Spesial
+            const availableIndices = [];
+            players.forEach((p, idx) => {
+                if (p.role === "Citizen") availableIndices.push(idx);
+            });
+
+            const shuffledAvailable = availableIndices.sort(() => Math.random() - 0.5);
+
+            rolesToAssign.forEach(role => {
+                if (shuffledAvailable.length > 0) {
+                    const targetIdx = shuffledAvailable.pop();
+                    players[targetIdx].role = role;
+                    
+                    if (role === "Parasit" || role === "Mutant" || role === "Mimic") {
+                        players[targetIdx].secretWord = selectedPair.spy;
+                    }
+                }
+            });
+
+            // 3. LOGIKA DOPPELGANGER
+            const doppel = players.find(p => p.role === "Doppelganger");
+            if (doppel) {
+                const potentialRoles = ["Detective", "Pemburu", "Pengintai", "Gambler", "Komandan", "Joker", "Shooter", "Guardian", "Oracle", "TimeKeeper"];
+                const chosenReplica = potentialRoles[Math.floor(Math.random() * potentialRoles.length)];
+                doppel.originalRole = "Doppelganger";
+                doppel.role = chosenReplica; 
+                showCustomAlert(`Doppelganger telah menyamar sebagai peran: <strong class="text-violet-500">${chosenReplica}</strong>!`, "info");
+            }
+        }
+
+        // STEP 4: VERIFIKASI IDENTITAS
+        function launchRevealIdentityScreen() {
+            currentRevealIdx = 0;
+            currentRound = 1;
+            selectedVotes = [];
+            navStep(4);
+            displayIdentityToReveal();
+        }
+
+        function displayIdentityToReveal() {
+            while (currentRevealIdx < players.length && players[currentRevealIdx].isAi) {
+                const ai = players[currentRevealIdx];
+                if (ai.role === "Parasit") {
+                    const citizens = players.filter(pOther => pOther.name !== ai.name && pOther.role !== "Spy" && pOther.role !== "Parasit" && pOther.role !== "Mutant" && pOther.role !== "Mimic");
+                    if (citizens.length > 0) {
+                        ai.parasitTarget = citizens[Math.floor(Math.random() * citizens.length)].name;
+                    }
+                } else if (ai.role === "Gambler") {
+                    gamblerPrediction = Math.random() > 0.5 ? "Warga" : "Spy";
+                    gamblerPlayerName = ai.name;
+                } else if (ai.role === "Guardian") {
+                    protectedPlayerName = ai.name;
+                } else if (ai.role === "Komandan") {
+                    komandanArah = Math.random() > 0.5 ? "Searah Jarum Jam" : "Berlawanan Jarum Jam";
+                    const survivors = players.filter(pOther => pOther.name !== ai.name);
+                    chosenFirstSpeaker = survivors[Math.floor(Math.random() * survivors.length)].name;
+                }
+                currentRevealIdx++;
+            }
+
+            if (currentRevealIdx >= players.length) {
+                startGameplay();
+                return;
+            }
+
+            const p = players[currentRevealIdx];
+            document.getElementById("rev-player-name").textContent = p.name;
+
+            const badge = document.getElementById("rev-role-badge");
+            const iconBox = document.getElementById("rev-role-icon-box");
+            const hintEl = document.getElementById("rev-secret-hint");
+            const titleEl = document.getElementById("rev-secret-title");
+            const wordPanel = document.getElementById("custom-word-panel");
+
+            const actPanel = document.getElementById("role-action-panel");
+            actPanel.classList.add("hidden");
+            actPanel.innerHTML = "";
+
+            titleEl.textContent = "Kata / Tugas Rahasia";
+            wordPanel.innerHTML = `<h3 id="rev-secret-word" class="text-xl font-extrabold text-slate-700 leading-tight px-1 text-center truncate w-full font-serif">${p.secretWord}</h3>`;
+            
+            let description = "";
+
+            switch (p.role) {
+                case "Spy":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-rose-50 text-rose-500 border border-rose-100";
+                    badge.textContent = "PENYUSUP / SPY";
+                    iconBox.className = "w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center text-2xl text-rose-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-user-secret"></i>';
+                    description = "Kamu adalah penyusup! Analisa petunjuk dari kru dan sembunyikan identitas aslimu.";
+                    break;
+
+                case "Detective":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-500 border border-sky-100";
+                    badge.textContent = "DETEKTIF";
+                    iconBox.className = "w-12 h-12 rounded-full bg-sky-50 flex items-center justify-center text-2xl text-sky-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-search"></i>';
+                    description = "Mengetahui peran & status beberapa kru rahasia secara akurat.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `<span class="text-[8px] font-black text-sky-600 uppercase tracking-widest block mb-1">Radar Intel Detektif:</span>`;
+                    
+                    const detectCount = players.length <= 6 ? 1 : 2;
+                    const detectablePlayers = players.filter(pl => pl.name !== p.name && pl.role !== "Mimic");
+                    const shuffledD = detectablePlayers.sort(() => Math.random() - 0.5).slice(0, detectCount);
+                    
+                    shuffledD.forEach(target => {
+                        let displayRole = target.role;
+                        if (displayRole === "Citizen") displayRole = "Warga Biasa";
+                        actPanel.innerHTML += `<div class="text-[10px] font-semibold text-slate-700 mt-1">• Agen <strong class="text-sky-600">${target.name}</strong> adalah <strong class="text-slate-800">${displayRole}</strong></div>`;
+                    });
+                    break;
+
+                case "Pemburu":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-100 text-red-600 border border-red-200";
+                    badge.textContent = "PEMBURU";
+                    iconBox.className = "w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-2xl text-red-600 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-crosshairs"></i>';
+                    description = "Mendapat daftar beberapa nama kru, salah satunya dipastikan adalah bagian dari tim penyusup!";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `<span class="text-[8px] font-black text-red-600 uppercase tracking-widest block mb-1">Radar Pemburu:</span>`;
+                    
+                    const hunterCount = players.length >= 8 ? 3 : 2;
+                    const spies = players.filter(pl => pl.role === "Spy" || pl.role === "Parasit" || pl.role === "Mutant" || pl.role === "Mimic");
+                    const nonSpies = players.filter(pl => pl.name !== p.name && pl.role !== "Spy" && pl.role !== "Parasit" && pl.role !== "Mutant" && pl.role !== "Mimic");
+                    
+                    let hunterList = [];
+                    if (spies.length > 0) {
+                        hunterList.push(spies[Math.floor(Math.random() * spies.length)]);
+                    }
+                    while (hunterList.length < hunterCount && nonSpies.length > 0) {
+                        const rNon = nonSpies.splice(Math.floor(Math.random() * nonSpies.length), 1)[0];
+                        hunterList.push(rNon);
+                    }
+                    hunterList = hunterList.sort(() => Math.random() - 0.5);
+                    hunterList.forEach(cand => {
+                        actPanel.innerHTML += `<div class="text-[10px] font-semibold text-slate-700 mt-1">• Agen <strong class="text-red-500">${cand.name}</strong></div>`;
+                    });
+                    actPanel.innerHTML += `<p class="text-[8px] text-slate-400 mt-1 italic">*Salah satu agen di atas adalah tim penyusup!</p>`;
+                    break;
+
+                case "Pengintai":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-100 text-emerald-600 border border-emerald-200";
+                    badge.textContent = "PENGINTAI";
+                    iconBox.className = "w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-2xl text-emerald-600 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-eye"></i>';
+                    description = "Menganalisa persentase kemungkinan salah satu kru bersekutu dengan tim Joker / Spy.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-emerald-600 uppercase tracking-widest block mb-1">Pengintaian Aktif:</span>
+                        <p class="text-[9px] text-slate-500 mb-2">Pilih agen untuk dipindai radar pengintai:</p>
+                        <select id="scout-target-select" onchange="executeScoutingDetection(this.value)" class="w-full text-[10px] px-2 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-700 font-bold focus:outline-none">
+                            <option value="">-- Pilih Agen --</option>
+                        </select>
+                        <div id="scout-detection-result" class="text-[10px] font-bold text-emerald-600 mt-2 hidden"></div>
+                    `;
+                    const scoutSelect = document.getElementById("scout-target-select");
+                    players.forEach(pOther => {
+                        if (pOther.name !== p.name) {
+                            scoutSelect.innerHTML += `<option value="${pOther.name}">${pOther.name}</option>`;
+                        }
+                    });
+                    break;
+
+                case "Gambler":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-100 text-amber-700 border border-amber-200";
+                    badge.textContent = "GAMBLER";
+                    iconBox.className = "w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-2xl text-amber-600 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-dice"></i>';
+                    description = "Dapatkan kemenangan mutlak jika tebakanmu mengenai tim pemenang terbukti tepat di akhir misi.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-amber-600 uppercase tracking-widest block mb-1">Taruhan Pemenang:</span>
+                        <p class="text-[9px] text-slate-500 mb-2">Pilih tim mana yang akan memenangkan permainan:</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btn-bet-warga" onclick="chooseGamblerBet('Warga')" class="py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50">TIM WARGA</button>
+                            <button id="btn-bet-spy" onclick="chooseGamblerBet('Spy')" class="py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50">TIM SPY</button>
+                        </div>
+                    `;
+                    gamblerPlayerName = p.name;
+                    break;
+
+                case "Komandan":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-100 text-sky-700 border border-sky-200";
+                    badge.textContent = "KOMANDAN";
+                    iconBox.className = "w-12 h-12 rounded-full bg-sky-50 flex items-center justify-center text-2xl text-sky-600 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-bullhorn"></i>';
+                    description = "Mengatur arah alur diskusi serta menunjuk pembicara pertama secara manual.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-sky-600 uppercase tracking-widest block mb-1">Papan Komando:</span>
+                        <p class="text-[9px] text-slate-500 mb-1">Tunjuk Pembicara Pertama:</p>
+                        <select id="komandan-speaker-select" onchange="chooseKomandanSpeaker(this.value)" class="w-full text-[10px] px-2 py-1.5 bg-white border border-sky-300 rounded-lg text-slate-700 font-bold mb-2">
+                            <option value="">-- Pilih Pembicara --</option>
+                        </select>
+                        <p class="text-[9px] text-slate-500 mb-1">Alur Putaran Diskusi:</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button id="btn-flow-searah" onclick="chooseKomandanFlow('Searah Jarum Jam')" class="py-1.5 bg-sky-50 border border-sky-400 rounded-lg text-[9px] font-bold text-sky-600">Searah</button>
+                            <button id="btn-flow-berlawanan" onclick="chooseKomandanFlow('Berlawanan Jarum Jam')" class="py-1.5 bg-white border border-slate-200 rounded-lg text-[9px] font-bold text-slate-600">Berlawanan</button>
+                        </div>
+                    `;
+                    const komSelect = document.getElementById("komandan-speaker-select");
+                    players.forEach(pOther => {
+                        if (pOther.name !== p.name) {
+                            komSelect.innerHTML += `<option value="${pOther.name}">${pOther.name}</option>`;
+                        }
+                    });
+                    break;
+
+                case "Joker":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-amber-50 text-amber-500 border border-amber-100";
+                    badge.textContent = "JOKER";
+                    iconBox.className = "w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center text-2xl text-amber-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-theater-masks"></i>';
+                    description = "Sengaja pancing kecurigaan kru. Jika kamu tereliminasi dalam voting, kamu langsung memenangkan game secara mutlak!";
+                    break;
+
+                case "Shooter":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-red-50 text-red-500 border border-red-100";
+                    badge.textContent = "SHOOTER";
+                    iconBox.className = "w-12 h-12 rounded-full bg-red-50 flex items-center justify-center text-2xl text-red-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-gun"></i>';
+                    description = "Menembak balik musuh jika gugur. Salah sasaran membunuh warga bersih, sasaran jitu memulihkan hidupmu.";
+                    break;
+
+                case "Mimic":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-slate-100 text-slate-600 border border-slate-200";
+                    badge.textContent = "MIMIC (SPY)";
+                    iconBox.className = "w-12 h-12 rounded-full bg-slate-50 flex items-center justify-center text-2xl text-slate-600 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-user-ninja"></i>';
+                    description = "Bagian dari tim penyusup. Kamu terlindung sepenuhnya dari pemindaian radar detektif.";
+                    break;
+
+                case "Guardian":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-blue-100 text-blue-600 border border-blue-200";
+                    badge.textContent = "GUARDIAN";
+                    iconBox.className = "w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-2xl text-blue-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-shield-halved"></i>';
+                    description = "Melindungi satu agen (bisa diri sendiri) dari eliminasi voting ronde ini (sekali pakai).";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-blue-600 uppercase tracking-widest block mb-1">Perisai Pelindung:</span>
+                        <p class="text-[9px] text-slate-500 mb-2">Pilih agen yang ingin dilindungi penuh ronde ini:</p>
+                        <select id="guardian-target-select" onchange="chooseGuardianProtection(this.value)" class="w-full text-[10px] px-2 py-1.5 bg-white border border-blue-300 rounded-lg text-slate-700 font-bold">
+                            <option value="">-- Pilih Target --</option>
+                        </select>
+                    `;
+                    const guardSelect = document.getElementById("guardian-target-select");
+                    players.forEach(pOther => {
+                        guardSelect.innerHTML += `<option value="${pOther.name}">${pOther.name} ${pOther.name === p.name ? '(Diri Sendiri)' : ''}</option>`;
+                    });
+                    break;
+
+                case "Mutant":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-teal-100 text-teal-600 border border-teal-200";
+                    badge.textContent = "MUTANT (SPY)";
+                    iconBox.className = "w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center text-2xl text-teal-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-dna"></i>';
+                    description = "Jika seluruh penyusup utama hancur, kamu akan otomatis bertransformasi menjadi Spy aktif baru.";
+                    break;
+
+                case "Parasit":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-emerald-50 text-emerald-500 border border-emerald-100";
+                    badge.textContent = "PARASIT (SPY)";
+                    iconBox.className = "w-12 h-12 rounded-full bg-emerald-50 flex items-center justify-center text-2xl text-emerald-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-bug"></i>';
+                    description = "Ikat inang dari warga bersih. Jika kamu gugur dalam voting, ia akan ikut tereliminasi bersamamu.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-emerald-600 uppercase tracking-widest block mb-1">Inang Terikat:</span>
+                        <p class="text-[9px] text-slate-500 mb-2">Pilih inang warga (tidak boleh sesama tim Spy):</p>
+                        <select id="parasit-target-select" onchange="chooseParasitTarget(this.value)" class="w-full text-[10px] px-2 py-1.5 bg-white border border-emerald-300 rounded-lg text-slate-700 font-bold focus:outline-none">
+                            <option value="">-- Pilih Inang --</option>
+                        </select>
+                    `;
+                    const parSelect = document.getElementById("parasit-target-select");
+                    players.forEach(pOther => {
+                        if (pOther.name !== p.name && pOther.role !== "Spy" && pOther.role !== "Parasit" && pOther.role !== "Mutant" && pOther.role !== "Mimic") {
+                            parSelect.innerHTML += `<option value="${pOther.name}">${pOther.name}</option>`;
+                        }
+                    });
+                    break;
+
+                case "Oracle":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-fuchsia-100 text-fuchsia-600 border border-fuchsia-200";
+                    badge.textContent = "ORACLE";
+                    iconBox.className = "w-12 h-12 rounded-full bg-fuchsia-50 flex items-center justify-center text-2xl text-fuchsia-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-eye-low-vision"></i>';
+                    description = "Mendapat petunjuk gaib berupa satu nama agen yang dipastikan 100% merupakan warga bersih (bukan Spy/Joker).";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `<span class="text-[8px] font-black text-fuchsia-600 uppercase tracking-widest block mb-1">Sinyal Bersih:</span>`;
+                    
+                    const cleanCitizens = players.filter(pl => pl.name !== p.name && pl.role !== "Spy" && pl.role !== "Parasit" && pl.role !== "Mutant" && pl.role !== "Mimic" && pl.role !== "Joker");
+                    if (cleanCitizens.length > 0) {
+                        const luckyClean = cleanCitizens[Math.floor(Math.random() * cleanCitizens.length)];
+                        actPanel.innerHTML += `<div class="text-[10px] font-bold text-slate-700 mt-1">• Agen <strong class="text-fuchsia-500">${luckyClean.name}</strong> dipastikan adalah <strong class="text-emerald-500">Warga Bersih!</strong></div>`;
+                    } else {
+                        actPanel.innerHTML += `<div class="text-[10px] font-bold text-slate-400 mt-1">Sinyal bersih terganggu.</div>`;
+                    }
+                    break;
+
+                case "TimeKeeper":
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-orange-100 text-orange-600 border border-orange-200";
+                    badge.textContent = "TIME KEEPER";
+                    iconBox.className = "w-12 h-12 rounded-full bg-orange-50 flex items-center justify-center text-2xl text-orange-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-clock"></i>';
+                    description = "Memiliki kemampuan manipulasi untuk mempercepat / memperlambat durasi diskusi sebanyak 15 detik.";
+                    
+                    actPanel.classList.remove("hidden");
+                    actPanel.innerHTML = `
+                        <span class="text-[8px] font-black text-orange-600 uppercase tracking-widest block mb-1">Manipulasi Jam Diskusi:</span>
+                        <div class="grid grid-cols-2 gap-2 mt-1">
+                            <button onclick="manipulateTimerSec(-15)" class="py-1.5 bg-orange-50 hover:bg-orange-100 border border-orange-300 rounded-lg text-[9px] font-black text-orange-600">-15 DETIK</button>
+                            <button onclick="manipulateTimerSec(15)" class="py-1.5 bg-orange-50 hover:bg-orange-100 border border-orange-300 rounded-lg text-[9px] font-black text-orange-600">+15 DETIK</button>
+                        </div>
+                    `;
+                    break;
+
+                default: // Citizen
+                    badge.className = "px-4 py-1 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-sky-50 text-sky-500 border border-sky-100";
+                    badge.textContent = "WARGA / CITIZEN";
+                    iconBox.className = "w-12 h-12 rounded-full bg-sky-50 flex items-center justify-center text-2xl text-sky-500 mt-4 mb-2";
+                    iconBox.innerHTML = '<i class="fas fa-user-astronaut"></i>';
+                    description = "Gunakan nalarmu untuk mengumpulkan kecurigaan dan mengeluarkan seluruh penyusup dari pesawat!";
+                    break;
+            }
+
+            hintEl.textContent = description;
+
+            document.getElementById("identity-card").classList.remove("is-flipped");
+            document.getElementById("btn-next-player").classList.add("hidden");
+            document.getElementById("btn-start-game").classList.add("hidden");
+        }
+
+        // FUNGSI INTERAKTIF KEMAMPUAN KARTU
+        function executeScoutingDetection(targetName) {
+            if (!targetName) return;
+            const target = players.find(p => p.name === targetName);
+            const resBox = document.getElementById("scout-detection-result");
+            resBox.classList.remove("hidden");
+
+            let pct = 10;
+            if (target.role === "Spy" || target.role === "Parasit" || target.role === "Mutant" || target.role === "Mimic") {
+                pct = Math.floor(Math.random() * 31) + 70; 
+            } else if (target.role === "Joker") {
+                pct = Math.floor(Math.random() * 21) + 60; 
+            } else {
+                pct = Math.floor(Math.random() * 25) + 5; 
+            }
+
+            resBox.innerHTML = `<i class="fas fa-radar"></i> Hasil Pengintaian: Agen <strong class="text-slate-800">${targetName}</strong> memiliki tingkat kecurigaan sebesar <strong class="text-rose-500">${pct}%</strong>!`;
+        }
+
+        function chooseGamblerBet(betTeam) {
+            gamblerPrediction = betTeam;
+            document.getElementById("btn-bet-warga").className = betTeam === "Warga" ? "py-1.5 bg-amber-500 border border-amber-600 rounded-lg text-[10px] font-bold text-white" : "py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50";
+            document.getElementById("btn-bet-spy").className = betTeam === "Spy" ? "py-1.5 bg-amber-500 border border-amber-600 rounded-lg text-[10px] font-bold text-white" : "py-1.5 bg-white border border-slate-200 rounded-lg text-[10px] font-bold text-slate-600 hover:bg-slate-50";
+        }
+
+        function chooseKomandanSpeaker(targetSpeaker) {
+            chosenFirstSpeaker = targetSpeaker;
+            speakerMethod = "Ditunjuk Komandan";
+        }
+
+        function chooseKomandanFlow(direction) {
+            komandanArah = direction;
+            document.getElementById("btn-flow-searah").className = direction === "Searah Jarum Jam" ? "py-1.5 bg-sky-500 border border-sky-600 rounded-lg text-[9px] font-bold text-white" : "py-1.5 bg-white border border-slate-200 rounded-lg text-[9px] font-bold text-slate-600 hover:bg-slate-50";
+            document.getElementById("btn-flow-berlawanan").className = direction === "Berlawanan Jarum Jam" ? "py-1.5 bg-sky-500 border border-sky-600 rounded-lg text-[9px] font-bold text-white" : "py-1.5 bg-white border border-slate-200 rounded-lg text-[9px] font-bold text-slate-600 hover:bg-slate-50";
+        }
+
+        function chooseGuardianProtection(targetProtected) {
+            protectedPlayerName = targetProtected;
+        }
+
+        function chooseParasitTarget(targetInang) {
+            const p = players[currentRevealIdx];
+            if (p) p.parasitTarget = targetInang;
+        }
+
+        function manipulateTimerSec(amount) {
+            secondsLeft = Math.max(15, secondsLeft + amount);
+            showCustomAlert(`Waktu diskusi diubah sebanyak ${amount > 0 ? '+' : ''}${amount} detik!`, "warning");
+        }
+
+        function toggleCardFlip() {
+            const card = document.getElementById("identity-card");
+            card.classList.toggle("is-flipped");
+
+            if (card.classList.contains("is-flipped")) {
+                let nextIndex = currentRevealIdx + 1;
+                while (nextIndex < players.length && players[nextIndex].isAi) {
+                    nextIndex++;
+                }
+
+                if (nextIndex < players.length) {
+                    document.getElementById("btn-next-player").classList.remove("hidden");
+                } else {
+                    document.getElementById("btn-start-game").classList.remove("hidden");
+                }
+            }
+        }
+
+        function goToNextPlayerReveal() {
+            currentRevealIdx++;
+            displayIdentityToReveal();
+        }
+
+        // STEP 5: AREA SESI DISKUSI DAN INTERAKSI AI
+        function startGameplay() {
+            navStep(5);
+            document.getElementById("gp-theme").textContent = `${activeTheme} (Ronde ${currentRound})`;
+
+            const hasKomandan = players.some(p => p.role === "Komandan" && p.isAlive);
+            const gpKomandan = document.getElementById("gp-komandan-panel");
+            if (hasKomandan) {
+                gpKomandan.classList.remove("hidden");
+                document.getElementById("gp-komandan-flow").textContent = `Arah Alur Bicara: ${komandanArah}`;
+            } else {
+                gpKomandan.classList.add("hidden");
+            }
+
+            const aliveKru = players.filter(p => p.isAlive);
+            if (!chosenFirstSpeaker || !aliveKru.some(p => p.name === chosenFirstSpeaker)) {
+                const luckyChoice = aliveKru[Math.floor(Math.random() * aliveKru.length)];
+                chosenFirstSpeaker = luckyChoice.name;
+                speakerMethod = "Acak / Random";
+            }
+
+            document.getElementById("gp-speaker").textContent = chosenFirstSpeaker;
+            document.getElementById("gp-speaker-method").textContent = `Dipilih Melalui: ${speakerMethod}`;
+            chosenFirstSpeaker = ""; 
+
+            players.forEach(p => { if (p.isAi) p.aiCluesGiven = 0; });
+
+            updateGameplayTimerDisplay();
+            startGameplayTimer();
+
+            renderAndTriggerAiClues();
+        }
+
+        function startGameplayTimer() {
+            if (countdownTimer) clearInterval(countdownTimer);
+            timerRunning = true;
+            document.getElementById("gp-timer-toggle").textContent = "PAUSE";
+            countdownTimer = setInterval(() => {
+                secondsLeft--;
+                updateGameplayTimerDisplay();
+                if (secondsLeft <= 0) {
+                    clearInterval(countdownTimer);
+                    timerRunning = false;
+                    document.getElementById("gp-timer-toggle").textContent = "MULAI";
+                }
+            }, 1000);
+        }
+
+        function toggleTimerState() {
+            if (timerRunning) {
+                clearInterval(countdownTimer);
+                timerRunning = false;
+                document.getElementById("gp-timer-toggle").textContent = "MULAI";
+            } else {
+                if (secondsLeft > 0) startGameplayTimer();
+            }
+        }
+
+        function updateGameplayTimerDisplay() {
+            const minutes = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
+            const seconds = (secondsLeft % 60).toString().padStart(2, '0');
+            document.getElementById("gp-timer-val").textContent = `${minutes}:${seconds}`;
+        }
+
+        function renderAndTriggerAiClues() {
+            const holder = document.getElementById("ai-cards-container");
+            holder.innerHTML = "";
+
+            const aliveAis = players.filter(p => p.isAi && p.isAlive);
+            if (aliveAis.length === 0) {
+                holder.innerHTML = `<p class="text-[10px] text-slate-400 italic text-center py-2">Semua AI player sudah dieliminasi.</p>`;
+                return;
+            }
+
+            let cardsHtml = "";
+            aliveAis.forEach(ai => {
+                const aiId = ai.name.replace(/[^a-zA-Z0-9]/g, '');
+                cardsHtml += `
+                    <div class="glass-panel p-4 flex flex-col gap-2.5 relative border border-slate-100">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[11px] font-black text-slate-700 flex items-center gap-1.5">
+                                <i class="fas fa-robot text-rose-500"></i> ${ai.name}
+                            </span>
+                            <span id="ai-status-badge-${aiId}" class="text-[9px] px-2 py-0.5 bg-sky-50 text-sky-500 rounded-md font-bold">
+                                Menyiapkan Clue 1...
+                            </span>
+                        </div>
+                        
+                        <div class="bg-slate-50/50 p-2.5 rounded-xl border border-slate-100">
+                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-0.5">Petunjuk Pertama (Otomatis)</span>
+                            <p id="ai-clue1-text-${aiId}" class="text-[11px] text-slate-600 italic font-medium">
+                                <i class="fas fa-spinner animate-spin text-sky-400 mr-1"></i> Sedang berpikir...
+                            </p>
+                        </div>
+
+                        <div id="ai-clue2-container-${aiId}" class="bg-slate-50/50 p-2.5 rounded-xl border border-slate-100 hidden">
+                            <span class="text-[8px] font-black text-slate-400 uppercase tracking-widest block mb-0.5">Petunjuk Kedua (Tambahan)</span>
+                            <p id="ai-clue2-text-${aiId}" class="text-[11px] text-slate-600 italic font-medium">
+                                Klik tombol di bawah untuk mendengarkan petunjuk kedua.
+                            </p>
+                        </div>
+                        
+                        <button id="btn-ai-clue2-${aiId}" onclick="requestSecondAiClue('${ai.name}')" disabled class="w-full py-2 bg-rose-50 hover:bg-rose-100 disabled:opacity-45 disabled:cursor-not-allowed text-[10px] font-extrabold text-rose-500 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i class="fas fa-comment-dots"></i> Minta Petunjuk Kedua
+                        </button>
+                    </div>
+                `;
+            });
+
+            holder.innerHTML = cardsHtml;
+
+            aliveAis.forEach(ai => {
+                triggerFirstAiClueDirectly(ai);
+            });
+        }
+
+        async function triggerFirstAiClueDirectly(ai) {
+            const aiId = ai.name.replace(/[^a-zA-Z0-9]/g, '');
+            const c1Text = document.getElementById(`ai-clue1-text-${aiId}`);
+            const badge = document.getElementById(`ai-status-badge-${aiId}`);
+            const btn2 = document.getElementById(`btn-ai-clue2-${aiId}`);
+
+            const result = await askGeminiForClue(activeTheme, ai.secretWord, ai.role, gameConfig.aiDifficulty, ai.name, 1);
+            
+            if (result) {
+                c1Text.textContent = `"${result}"`;
+            } else {
+                c1Text.textContent = getSmartRuleBasedClue(activeTheme, ai.secretWord, ai.role, ai.name, 1);
+            }
+
+            ai.aiCluesGiven = 1;
+            if (badge) {
+                badge.className = "text-[9px] px-2 py-0.5 bg-emerald-50 text-emerald-500 rounded-md font-bold";
+                badge.textContent = "1/2 Petunjuk Aktif";
+            }
+            if (btn2) {
+                btn2.disabled = false;
+            }
+        }
+
+        async function requestSecondAiClue(aiName) {
+            const ai = players.find(p => p.name === aiName);
+            if (!ai || ai.aiCluesGiven >= 2) return;
+
+            const aiId = aiName.replace(/[^a-zA-Z0-9]/g, '');
+            const c2Container = document.getElementById(`ai-clue2-container-${aiId}`);
+            const c2Text = document.getElementById(`ai-clue2-text-${aiId}`);
+            const badge = document.getElementById(`ai-status-badge-${aiId}`);
+            const btn2 = document.getElementById(`btn-ai-clue2-${aiId}`);
+
+            if (c2Container) c2Container.classList.remove("hidden");
+            if (c2Text) c2Text.innerHTML = `<i class="fas fa-spinner animate-spin text-rose-400 mr-1"></i> AI sedang merancang klu kedua...`;
+            if (btn2) btn2.disabled = true;
+
+            const result = await askGeminiForClue(activeTheme, ai.secretWord, ai.role, gameConfig.aiDifficulty, aiName, 2);
+
+            if (c2Text) {
+                if (result) {
+                    c2Text.textContent = `"${result}"`;
+                } else {
+                    c2Text.textContent = getSmartRuleBasedClue(activeTheme, ai.secretWord, ai.role, aiName, 2);
+                }
+            }
+
+            ai.aiCluesGiven = 2;
+            if (badge) {
+                badge.className = "text-[9px] px-2 py-0.5 bg-rose-50 text-rose-500 rounded-md font-bold";
+                badge.textContent = "2/2 Petunjuk Selesai";
+            }
+        }
+
+        // STEP 6: AREA SIDANG DAN PROSES EVALUASI VOTE
+        function prepareVotingSystem() {
+            selectedVotes = [];
+            const grid = document.getElementById("vote-grid");
+            grid.innerHTML = "";
+
+            const activeSpiesCount = players.filter(p => (p.role === "Spy" || p.role === "Parasit" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic") && p.isAlive).length;
+            document.getElementById("gp-spy-count").textContent = activeSpiesCount;
+
+            document.getElementById("vote-round").textContent = `Ronde ${currentRound}`;
+            document.getElementById("vote-instruction-txt").textContent = `Pilih tepat ${activeSpiesCount} orang untuk dieliminasi`;
+
+            const totalPlayersCount = players.length;
+            const mutantWarning = document.getElementById("mutant-warning-alert");
+            if (totalPlayersCount > 8 && players.some(p => p.role === "Mutant" && p.isAlive)) {
+                mutantWarning.classList.remove("hidden");
+            } else {
+                mutantWarning.classList.add("hidden");
+            }
+
+            const survivors = players.filter(p => p.isAlive);
+            survivors.forEach(p => {
+                grid.innerHTML += `
+                    <div id="vote-btn-${p.name.replace(/\s+/g, '')}" onclick="togglePlayerTargetVote('${p.name}')" class="glass-panel p-4 flex flex-col items-center justify-center cursor-pointer border border-slate-100 hover:border-sky-300 transition">
+                        <div class="w-10 h-10 rounded-full bg-slate-50 flex items-center justify-center text-slate-400 mb-2">
+                            <i class="fas ${p.isAi ? 'fa-robot text-rose-400' : 'fa-user text-sky-400'}"></i>
+                        </div>
+                        <span class="text-xs font-black text-slate-700 truncate w-full text-center">${p.name}</span>
+                        <span class="text-[9px] text-slate-400 font-bold uppercase mt-1 tracking-wider">${p.isAi ? 'AI Bot' : 'Manusia'}</span>
+                    </div>
+                `;
+            });
+
+            updateVoteValidationUI();
+        }
+
+        function togglePlayerTargetVote(pName) {
+            const activeSpiesCount = players.filter(p => (p.role === "Spy" || p.role === "Parasit" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic") && p.isAlive).length;
+            const idx = selectedVotes.indexOf(pName);
+
+            if (idx > -1) {
+                selectedVotes.splice(idx, 1);
+                document.getElementById(`vote-btn-${pName.replace(/\s+/g, '')}`).classList.remove("border-sky-400", "bg-sky-50/50");
+            } else {
+                if (selectedVotes.length < activeSpiesCount) {
+                    selectedVotes.push(pName);
+                    document.getElementById(`vote-btn-${pName.replace(/\s+/g, '')}`).classList.add("border-sky-400", "bg-sky-50/50");
+                }
+            }
+
+            updateVoteValidationUI();
+        }
+
+        function updateVoteValidationUI() {
+            const activeSpiesCount = players.filter(p => (p.role === "Spy" || p.role === "Parasit" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic") && p.isAlive).length;
+            const selectedCount = selectedVotes.length;
+
+            document.getElementById("vote-current-count").textContent = selectedCount;
+            document.getElementById("vote-required-count").textContent = activeSpiesCount;
+
+            const btn = document.getElementById("btn-confirm-votes");
+            if (selectedCount === activeSpiesCount) {
+                btn.disabled = false;
+                btn.className = "w-full py-5 rounded-3xl font-black text-xs uppercase tracking-widest transition-all btn-primary";
+            } else {
+                btn.disabled = true;
+                btn.className = "w-full py-5 rounded-3xl font-black text-xs uppercase tracking-widest transition-all bg-slate-200 text-slate-400";
+            }
+        }
+
+        function calculateRoundVote() {
+            const votedJoker = selectedVotes.map(name => players.find(p => p.name === name)).find(p => p && p.role === "Joker");
+            if (votedJoker) {
+                if (protectedPlayerName === votedJoker.name && !guardianUsedThisGame) {
+                    showCustomAlert(`Guardian melindungi Joker dari voting! Taktik Joker gagal ronde ini!`, "warning");
+                    guardianUsedThisGame = true;
+                } else {
+                    showCustomAlert(`Joker terpilih! Agen <strong class="text-amber-500">${votedJoker.name}</strong> berhasil di-vote keluar! Joker memenangkan permainan secara mutlak!`, "warning");
+                    setTimeout(() => {
+                        reportFinalGameResults(true, "Joker");
+                    }, 3000);
+                    return;
+                }
+            }
+
+            const shooterVoted = selectedVotes.map(name => players.find(p => p.name === name)).find(p => p && p.role === "Shooter");
+            if (shooterVoted) {
+                if (protectedPlayerName === shooterVoted.name && !guardianUsedThisGame) {
+                    showCustomAlert(`Guardian melindungi Shooter dari voting! Shooter aman ronde ini!`, "warning");
+                    guardianUsedThisGame = true;
+                } else {
+                    triggerShooterAbility(shooterVoted);
+                    return;
+                }
+            }
+
+            executeVoteEliminations();
+        }
+
+        function triggerShooterAbility(shooter) {
+            const modal = document.getElementById("modal-shooter");
+            const targetList = document.getElementById("shooter-target-list");
+            targetList.innerHTML = "";
+
+            const viableTargets = players.filter(p => p.isAlive && p.name !== shooter.name);
+            viableTargets.forEach(t => {
+                targetList.innerHTML += `
+                    <button onclick="executeShooterShot('${shooter.name}', '${t.name}')" class="w-full py-3 bg-red-50 hover:bg-red-100 text-red-600 font-extrabold text-[11px] rounded-xl border border-red-200 transition">
+                        Tembak Agen ${t.name}
+                    </button>
+                `;
+            });
+
+            modal.classList.remove("hidden");
+        }
+
+        function executeShooterShot(shooterName, targetName) {
+            document.getElementById("modal-shooter").classList.add("hidden");
+            const shooter = players.find(p => p.name === shooterName);
+            const target = players.find(p => p.name === targetName);
+
+            if (target.role !== "Spy" && target.role !== "Parasit" && target.role !== "Mutant" && target.role !== "Mimic" && target.role !== "Joker") {
+                target.isAlive = false;
+                shooter.isAlive = false;
+                showCustomAlert(`Meleset! Shooter <strong class="text-red-500">${shooter.name}</strong> salah menembak warga bersih <strong class="text-slate-800">${target.name}</strong>! Keduanya gugur!`, "danger");
+                setTimeout(() => {
+                    executeVoteEliminations();
+                }, 3000);
+            } else {
+                target.isAlive = false;
+                shooter.isAlive = true;
+                showCustomAlert(`Tembakan Jitu! Shooter <strong class="text-emerald-500">${shooter.name}</strong> berhasil melumpuhkan ancaman berbahaya: <strong class="text-rose-500">${target.name} (${target.role})</strong>! Shooter selamat dari eliminasi ronde ini!`, "info");
+                
+                const idx = selectedVotes.indexOf(shooter.name);
+                if (idx > -1) selectedVotes.splice(idx, 1);
+
+                setTimeout(() => {
+                    executeVoteEliminations();
+                }, 3000);
+            }
+        }
+
+        function executeVoteEliminations() {
+            let spyExposedCount = 0;
+            const extraEliminations = [];
+
+            selectedVotes.forEach(votedName => {
+                const p = players.find(p => p.name === votedName);
+                if (p) {
+                    if (protectedPlayerName === p.name && !guardianUsedThisGame) {
+                        showCustomAlert(`Keajaiban! Agen <strong class="text-blue-500">${p.name}</strong> diselamatkan oleh perisai pelindung Guardian! Ia tidak tereliminasi ronde ini!`, "info");
+                        guardianUsedThisGame = true;
+                        return; 
+                    }
+
+                    p.isAlive = false;
+                    if (p.role === "Spy" || p.role === "Parasit" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic") {
+                        spyExposedCount++;
+                    }
+
+                    if (p.role === "Parasit" && p.parasitTarget) {
+                        const target = players.find(t => t.name === p.parasitTarget && t.isAlive);
+                        if (target) {
+                            if (protectedPlayerName === target.name && !guardianUsedThisGame) {
+                                showCustomAlert(`Inang Parasit <strong class="text-blue-500">${target.name}</strong> berhasil selamat karena perlindungan Guardian!`, "info");
+                                guardianUsedThisGame = true;
+                            } else {
+                                target.isAlive = false;
+                                extraEliminations.push(`${target.name} (Inang warga terikat Parasit)`);
+                                if (target.role === "Spy" || target.role === "Parasit" || (target.role === "Mutant" && mutantTransformed) || target.role === "Mimic") {
+                                    spyExposedCount++;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            const activeSpiesCount = players.filter(p => (p.role === "Spy" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic" || p.role === "Parasit") && p.isAlive).length;
+            if (activeSpiesCount === 0) {
+                const mutant = players.find(p => p.role === "Mutant" && p.isAlive);
+                if (mutant && !mutantTransformed) {
+                    mutantTransformed = true;
+                    showCustomAlert(`Sel DNA <strong class="text-teal-600">Mutant</strong> telah bermutasi aktif menjadi Spy baru! Warga harus mengeliminasi Mutant untuk memenangkan permainan!`, "warning");
+                }
+            }
+
+            const remainingSpies = players.filter(p => (p.role === "Spy" || p.role === "Parasit" || (p.role === "Mutant" && mutantTransformed) || p.role === "Mimic") && p.isAlive).length;
+            const remainingCitizens = players.filter(p => p.isAlive && p.role !== "Spy" && p.role !== "Parasit" && p.role !== "Mimic" && !(p.role === "Mutant" && mutantTransformed) && p.role !== "Joker");
+
+            let parasiteText = "";
+            if (extraEliminations.length > 0) {
+                parasiteText = `<br><br><span class="text-emerald-600 font-extrabold text-[10px]">🚨 EFEK PARASIT AKTIF:</span><br>Inang terikat ikut gugur bersama: <strong class="text-emerald-600">${extraEliminations.join(', ')}</strong>.`;
+            }
+
+            if (remainingSpies === 0) {
+                reportFinalGameResults(false); 
+            } else if (remainingCitizens.length <= remainingSpies) {
+                reportFinalGameResults(true); 
+            } else if (currentRound >= gameConfig.maxRounds) {
+                reportFinalGameResults(true); 
+            } else {
+                navStep(7);
+                document.getElementById("eval-details-txt").innerHTML = `
+                    Tim mengeluarkan <span class="text-rose-500 font-black">${selectedVotes.length}</span> kru pesawat penerbangan.<br>
+                    Dari eliminasi tersebut, <span class="text-rose-500 font-black">${spyExposedCount}</span> di antaranya terbukti sebagai <span class="text-rose-500 font-black">Spy / Penyusup</span>!<br><br>
+                    <span class="text-sky-500 font-extrabold text-xs">SISA TIM PENYUSUP AKTIF: ${remainingSpies} SPY.</span>
+                    ${parasiteText}
+                `;
+            }
+        }
+
+        function proceedToNextGameplayRound() {
+            currentRound++;
+            startGameplay();
+        }
+
+        function forceSurrender() {
+            reportFinalGameResults(true);
+        }
+
+        // STEP 8: LAPORAN AKHIR
+        function reportFinalGameResults(isSpiesVictory, alternativeWinner = "") {
+            navStep(8);
+
+            const badge = document.getElementById("res-badge-icon");
+            const title = document.getElementById("res-victory-title");
+            const sub = document.getElementById("res-victory-sub");
+            const summary = document.getElementById("res-players-summary");
+
+            document.getElementById("res-citizen-word").textContent = selectedPair.citizen;
+            document.getElementById("res-spy-word").textContent = selectedPair.spy;
+
+            const gamblerBox = document.getElementById("res-gambler-box");
+            if (gamblerPrediction && gamblerPlayerName) {
+                gamblerBox.classList.remove("hidden");
+                const actualWinnerTeam = isSpiesVictory ? "Spy" : "Warga";
+                if (gamblerPrediction === actualWinnerTeam) {
+                    document.getElementById("res-gambler-txt").innerHTML = `🎉 Selamat! Gambler <strong class="text-amber-600">${gamblerPlayerName}</strong> memenangkan taruhan sampingan karena menebak kemenangan <strong class="text-emerald-500">Tim ${gamblerPrediction}</strong> secara tepat!`;
+                } else {
+                    document.getElementById("res-gambler-txt").innerHTML = `❌ Sayang sekali! Taruhan Gambler <strong class="text-amber-600">${gamblerPlayerName}</strong> meleset (Memilih: Tim ${gamblerPrediction}, Pemenang Sebenarnya: Tim ${actualWinnerTeam}).`;
+                }
+            } else {
+                gamblerBox.classList.add("hidden");
+            }
+
+            if (alternativeWinner === "Joker") {
+                badge.className = "w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-3xl mb-6 shadow-xl bg-amber-500 text-white animate-bounce";
+                badge.innerHTML = '<i class="fas fa-theater-masks"></i>';
+                title.textContent = "JOKER MENANG!";
+                title.className = "text-3xl font-black text-amber-500 tracking-tight";
+                sub.textContent = "Kru gagal mendeteksi taktik Joker";
+            } else if (isSpiesVictory) {
+                badge.className = "w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-3xl mb-6 shadow-xl bg-rose-500 text-white animate-bounce";
+                badge.innerHTML = '<i class="fas fa-mask"></i>';
+                title.textContent = "SPY MENANG!";
+                title.className = "text-3xl font-black text-rose-500 tracking-tight";
+                sub.textContent = "Penyusup berhasil menguasai penerbangan";
+            } else {
+                badge.className = "w-20 h-20 rounded-3xl mx-auto flex items-center justify-center text-3xl mb-6 shadow-xl bg-sky-500 text-white animate-bounce";
+                badge.innerHTML = '<i class="fas fa-trophy"></i>';
+                title.textContent = "WARGA MENANG!";
+                title.className = "text-3xl font-black text-sky-500 tracking-tight";
+                sub.textContent = "Kru berhasil mengamankan pesawat";
+            }
+
+            summary.innerHTML = "";
+            players.forEach(p => {
+                const isAliveBadge = p.isAlive
+                    ? `<span class="px-2 py-0.5 bg-emerald-50 text-emerald-500 rounded text-[9px] font-bold border border-emerald-100">HIDUP</span>`
+                    : `<span class="px-2 py-0.5 bg-rose-50 text-rose-500 rounded text-[9px] font-bold border border-rose-100">GUGUR</span>`;
+                
+                let readableRole = "Warga Biasa";
+                let roleColor = "text-sky-500";
+                
+                if (p.role === "Spy") {
+                    readableRole = "SPY";
+                    roleColor = "text-rose-500";
+                } else if (p.role !== "Citizen") {
+                    let originTag = p.originalRole ? `(${p.originalRole})` : "";
+                    readableRole = `${p.role.toUpperCase()} ${originTag}`;
+                    roleColor = (p.role === "Parasit" || p.role === "Mutant" || p.role === "Mimic") ? "text-rose-400" : "text-indigo-500";
+                }
+
+                let extraInfoText = "";
+                if (p.role === "Parasit" && p.parasitTarget) {
+                    extraInfoText = `<p class="text-[8px] text-emerald-500 font-bold">Inang Terikat: ${p.parasitTarget}</p>`;
+                }
+
+                summary.innerHTML += `
+                    <div class="glass-panel p-4 flex justify-between items-center border border-slate-100 bg-white">
+                        <div class="flex items-center gap-3">
+                            <i class="fas ${p.isAi ? 'fa-robot text-slate-400' : 'fa-user text-slate-400'}"></i>
+                            <div>
+                                <p class="text-xs font-black text-slate-700">${p.name}</p>
+                                <p class="text-[9px] text-slate-400">Kata: ${p.secretWord}</p>
+                                ${extraInfoText}
+                            </div>
+                        </div>
+                        <div class="text-right flex flex-col items-end gap-1">
+                            <span class="text-[10px] font-black ${roleColor}">${readableRole}</span>
+                            ${isAliveBadge}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // SPIN THE WHEEL MODAL
+        let canvas, ctx;
+        function initWheel() {
+            canvas = document.getElementById("wheel-canvas");
+            ctx = canvas.getContext("2d");
+            drawStaticWheel();
+        }
+
+        function drawStaticWheel() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, 180, 180);
+            
+            const categories = Object.keys(customThemes).concat(Object.keys(database)).concat(["Nama Anggota"]);
+            const numSegments = categories.length;
+            const anglePerSeg = (2 * Math.PI) / numSegments;
+
+            for (let i = 0; i < numSegments; i++) {
+                ctx.beginPath();
+                ctx.moveTo(90, 90);
+                ctx.arc(90, 90, 90, i * anglePerSeg, (i + 1) * anglePerSeg);
+                ctx.fillStyle = wheelColors[i % wheelColors.length];
+                ctx.fill();
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = "rgba(255,255,255,0.15)";
+                ctx.stroke();
+
+                ctx.save();
+                ctx.translate(90, 90);
+                ctx.rotate(i * anglePerSeg + anglePerSeg / 2);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "bold 4.5px 'Plus Jakarta Sans'";
+                ctx.textBaseline = "middle";
+                ctx.textAlign = "right";
+                ctx.fillText(categories[i].substring(0, 11), 85, 0);
+                ctx.restore();
+            }
+        }
+
+        function openSpinModal() {
+            document.getElementById("modal-spin").classList.remove("hidden");
+            document.getElementById("spin-output-label").textContent = "PUTAR SEKARANG UNTUK TEMA ACAK";
+            document.getElementById("btn-choose-spin").classList.add("hidden");
+            drawStaticWheel();
+        }
+
+        function closeSpinModal() {
+            document.getElementById("modal-spin").classList.add("hidden");
+        }
+
+        let isSpinning = false;
+        function executeThemeSpin() {
+            if (isSpinning) return;
+            const wheel = document.getElementById("wheel-canvas");
+            const btn = document.getElementById("btn-trigger-spin");
+            const categories = Object.keys(customThemes).concat(Object.keys(database)).concat(["Nama Anggota"]);
+
+            isSpinning = true;
+            btn.disabled = true;
+
+            const currentRotation = Math.floor(Math.random() * 360) + 1800; 
+            wheel.style.transform = `rotate(${currentRotation}deg)`;
+
+            setTimeout(() => {
+                isSpinning = false;
+                btn.disabled = false;
+                const luckyTheme = categories[Math.floor(Math.random() * categories.length)];
+                spunThemeTemp = luckyTheme;
+                document.getElementById("spin-output-label").innerHTML = `TERPILIH:<br><span class="text-lg text-indigo-400 font-extrabold">${luckyTheme}</span>`;
+                document.getElementById("btn-choose-spin").classList.remove("hidden");
+            }, 5000); 
+        }
+
+        function applySpunTheme() {
+            closeSpinModal();
+            triggerThemeSelect(spunThemeTemp);
+        }
+
+        function openHowToPlayModal() {
+            document.getElementById("modal-howto").classList.remove("hidden");
+        }
+
+        function closeHowToPlayModal() {
+            document.getElementById("modal-howto").classList.add("hidden");
+        }
+
+        function restartFullGame() {
+            players.forEach(p => p.isAlive = true);
+            navStep(1);
+        }
+
+        function navStep(num) {
+            document.querySelectorAll(".step-container").forEach(c => c.classList.remove("active"));
+            document.getElementById(`step-${num}`).classList.add("active");
+
+            if (num !== 5 && countdownTimer) {
+                clearInterval(countdownTimer);
+                timerRunning = false;
+            }
+
+            if (num === 6) {
+                prepareVotingSystem();
+            }
+        }
+    </script>
+</body>
+</html>
+
